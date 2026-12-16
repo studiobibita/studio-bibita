@@ -464,5 +464,5 @@ section{padding:72px 0}.showreel-sec{padding-top:68px}
 @media (max-width:400px){.hero h1{font-size:2.35rem}}
 
 /* hero background video */
-.hero video.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.hero{background:#050403}.hero video.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
 @media (prefers-reduced-motion: reduce){.hero video.bg-video{display:none}}
