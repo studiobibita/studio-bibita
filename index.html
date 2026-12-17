@@ -1245,25 +1245,39 @@
 </nav>
 <script>
 /* Hero background: landscape portfolio works shuffled on every page load, reshuffled each loop.
-   Two stacked <video> elements crossfade (0.7s) like the previous single-file version. */
+   Each work has 3 in-point variants (original 5s cut + two 7s cuts from other positions
+   in the source video); the variant and the exact start offset are chosen at random
+   every time a work plays. Two stacked <video> elements crossfade (0.7s). */
 (function(){
 var vids=Array.prototype.slice.call(document.querySelectorAll('.bg-video'));
 if(!vids.length)return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){
   vids.forEach(function(v){v.remove();});return;
 }
+vids.forEach(function(v){v.loop=true;});
 var CLIPS=['tourism','wedding','mv','morishima','shichi','documentary','kanton-potato','kanton-tiktok','kanton-mystory','hongwanji','bike','wedding-digest','endroll2','shisha-pv'];
-var FADE=700, SHOW=4300; /* 5s clip, next starts at 4.3s -> 0.7s crossfade */
+var VARIANTS=['','-b','-c'];
+var FADE=700, SHOW=4300; /* next starts at 4.3s -> 0.7s crossfade */
 var cache={};
-function shuffled(avoidFirst){
+function pickFile(name){return name+VARIANTS[Math.floor(Math.random()*VARIANTS.length)];}
+function shuffled(avoidFirst,firstOriginal){
   var a=CLIPS.slice();
   for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
   if(avoidFirst&&a[0]===avoidFirst){var k=1+Math.floor(Math.random()*(a.length-1));var u=a[0];a[0]=a[k];a[k]=u;}
-  return a;
+  return a.map(function(name,idx){
+    /* first clip of the page load uses the lighter original cut for a fast start */
+    return {name:name,file:(firstOriginal&&idx===0)?name:pickFile(name)};
+  });
 }
-function load(name){
-  if(!cache[name]){
-    cache[name]=fetch('/assets/hero-'+name+'.mp4.b64').then(function(r){
+function seekRandom(v){
+  var d=v.duration;
+  if(!d||!isFinite(d))return;
+  var maxOff=d>5.6?d-5.0:2.0; /* 7s variants: start anywhere in first 2s; 5s originals wrap via loop */
+  try{v.currentTime=Math.random()*maxOff;}catch(e){}
+}
+function load(file){
+  if(!cache[file]){
+    cache[file]=fetch('/assets/hero-'+file+'.mp4.b64').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.text();
     }).then(function(t){
       var bin=atob(t.trim());var bytes=new Uint8Array(bin.length);
@@ -1271,12 +1285,9 @@ function load(name){
       return URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
     });
   }
-  return cache[name];
+  return cache[file];
 }
-var order=shuffled(null), pos=0, front=0, timer=null;
-function preloadRest(){
-  order.forEach(function(name){load(name).catch(function(){});});
-}
+var order=shuffled(null,true), pos=0, front=0, timer=null;
 function schedule(){
   clearTimeout(timer);
   timer=setTimeout(advance,SHOW);
@@ -1284,21 +1295,21 @@ function schedule(){
 function advance(){
   if(document.hidden){timer=setTimeout(advance,600);return;}
   var nextPos=pos+1, nextOrder=order;
-  if(nextPos>=order.length){nextOrder=shuffled(order[order.length-1]);nextPos=0;}
-  var name=nextOrder[nextPos];
-  load(name).then(function(url){
+  if(nextPos>=order.length){nextOrder=shuffled(order[order.length-1].name,false);nextPos=0;}
+  var entry=nextOrder[nextPos];
+  load(entry.file).then(function(url){
     var incoming=vids[1-front], outgoing=vids[front];
-    incoming.src=url;incoming.currentTime=0;
+    incoming.src=url;
     var started=false;
     function go(){
       if(started)return;started=true;
+      seekRandom(incoming);
       incoming.play().catch(function(){});
       incoming.style.opacity='1';outgoing.style.opacity='0';
       order=nextOrder;pos=nextPos;front=1-front;
       setTimeout(function(){outgoing.pause();},FADE+60);
-      /* preload the following clip while this one plays */
       var np=pos+1<order.length?order[pos+1]:null;
-      if(np)load(np).catch(function(){});
+      if(np)load(np.file).catch(function(){});
       schedule();
     }
     if(incoming.readyState>=3)go();
@@ -1307,16 +1318,17 @@ function advance(){
       setTimeout(go,1800); /* never stall on a slow decode */
     }
   }).catch(function(){
-    /* skip a clip that failed to load */
     order=nextOrder;pos=nextPos;schedule();
   });
 }
-load(order[0]).then(function(url){
+load(order[0].file).then(function(url){
   var first=vids[0];
   first.src=url;first.style.opacity='1';
-  first.play().catch(function(){});
+  function start(){seekRandom(first);first.play().catch(function(){});}
+  if(first.readyState>=1)start();
+  else first.addEventListener('loadedmetadata',start,{once:true});
   schedule();
-  if(order[1])load(order[1]).catch(function(){});
+  if(order[1])load(order[1].file).catch(function(){});
 }).catch(function(){});
 })();
 document.querySelectorAll('.reel-facade').forEach(function(btn){
