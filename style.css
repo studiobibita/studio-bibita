@@ -656,3 +656,10 @@ html{scroll-behavior:auto}
 .reveal{opacity:1;transform:none}
 .hero video.bg-video{display:none}
 }
+
+/* hero buttons mobile fix 2026-12-17 */
+@media (max-width:640px){
+  .hero .btns{flex-wrap:wrap}
+  .hero .btns .btn{flex:1 1 42%;white-space:normal}
+  .hero .btns .btn-gold{flex:1 1 100%}
+}
