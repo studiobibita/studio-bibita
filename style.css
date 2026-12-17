@@ -856,3 +856,24 @@ html.intro-seen .page-hero h1 .ch{animation-delay:calc(.12s + var(--i)*34ms)}
 .svc-foot{flex-wrap:wrap}
 .svc-price{white-space:normal;min-width:0}
 .svc-more{flex:none;margin-left:auto}
+
+/* works case studies 2026-12-17 */
+.article--wide{max-width:980px}
+.case-index{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.case-index a{border:1px solid rgba(238,194,106,.4);color:#eec26a;padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:700;text-decoration:none;transition:background .25s,color .25s}
+.case-index a:hover{background:#eec26a;color:#171106}
+.case{margin:56px 0;padding:36px 34px;background:linear-gradient(160deg,#161310,#0d0b08);border:1px solid #2c261c;border-top:3px solid #eec26a}
+.case-cat{color:#eec26a;font-weight:900;letter-spacing:.14em;font-size:.78rem;margin:0}
+.case h2{border:0;margin:.35em 0 .5em;padding:0;font-size:1.5rem;line-height:1.5}
+.case-lead{color:#d8cdb4;line-height:1.95}
+.case-video{margin:22px 0;border-radius:4px;overflow:hidden}
+.case-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.case-step{background:#100d09;border:1px solid #2c261c;padding:20px 20px 16px}
+.case-step h3{margin:0 0 .6em;font-size:.95rem}
+.case-step h3 span{display:inline-block;background:#2a2113;color:#eec26a;padding:3px 12px;border-radius:2px;letter-spacing:.1em}
+.case-step--result{border-color:rgba(238,194,106,.55);background:linear-gradient(160deg,#1c160d,#100d09)}
+.case-step p{margin:0;font-size:.92rem;line-height:1.9;color:#e6ddc9}
+.case-step strong{color:#eec26a}
+.case-links{margin-top:20px}
+.case-links a{font-weight:700}
+@media(max-width:760px){.case{padding:26px 20px}.case-flow{grid-template-columns:1fr}}
