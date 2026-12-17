@@ -214,7 +214,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/style.css" />
-<link rel="preload" as="fetch" href="/assets/hero-bg-v2.mp4.b64" crossorigin="anonymous" />
 </head>
 <body>
 
@@ -1145,7 +1144,7 @@
 var hv=document.querySelector('.bg-video');
 if(hv){
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){hv.remove();}
-else{fetch('/assets/hero-bg-v2.mp4.b64').then(function(r){return r.text();}).then(function(t){var bin=atob(t.trim());var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i);}hv.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));hv.play().catch(function(){});}).catch(function(){});}
+else{Promise.all([1,2,3,4,5].map(function(i){return fetch('/assets/hero-bg-v3.mp4.b64.part'+i).then(function(r){return r.text();});})).then(function(parts){var bin=atob(parts.join('').trim());var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i);}hv.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));hv.play().catch(function(){});}).catch(function(){});}
 }
 document.querySelectorAll('.reel-facade').forEach(function(btn){
 btn.addEventListener('click',function(){
