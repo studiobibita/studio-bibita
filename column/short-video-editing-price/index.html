@@ -33,17 +33,17 @@
 .article .fig table{width:100%;border-collapse:collapse;font-size:.92rem}
 .article .fig th,.article .fig td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .article .fig th{background:var(--accent-soft)}
-.article .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.article .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0}
 .article .step{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:14px;text-align:center}
 .article .step b{display:block;color:var(--accent-strong);font-size:1.1rem;margin-bottom:6px}
 .article .check{list-style:none;padding:0}
 .article .check li{padding:8px 12px 8px 36px;position:relative;border-bottom:1px dashed var(--line)}
 .article .check li:before{content:"✓";position:absolute;left:10px;color:var(--accent-strong);font-weight:900}
-.article .lead-box{background:var(--dark);color:var(--on-dark);border-radius:var(--radius);padding:24px;margin:24px 0}
 .article .lead-box strong{color:#eec26a}
 .article .faq dt{font-weight:900;margin:1.2em 0 .3em;color:var(--accent-strong)}
 .article .faq dd{margin:0}
-@media(max-width:640px){.article .fig{padding:16px;overflow-x:auto}.article .fig table{min-width:520px}}
+@media(max-width:640px){.article .fig{padding:16px}}
+.article .fig .table-wrap{margin:0}
 </style>
 </head>
 <body>
@@ -75,14 +75,14 @@
 <h3>5. 企画・投稿・改善まで含めるか</h3>
 <p>編集だけを任せるのか、企画や台本、投稿作業、結果を見ての改善提案まで含めるのかでも金額は変わります。Studio bibitaのSNS映像・広告制作の一括プランは月額200,000〜300,000円〜（税別）で、企画・戦略から撮影、編集、投稿・運用管理、改善提案までをまとめて担当します。編集代行とは役割が違うため、単純な金額比較ではなく「自分たちでどこまでやれるか」で選ぶのが正解です。</p>
 <div class="fig"><h3>図解：料金が決まる要素と、金額への影響</h3>
-<table><tr><th>要素</th><th>安くなる条件</th><th>高くなる条件</th></tr>
+<div class="table-wrap"><table class="price-table"><tr><th>要素</th><th>安くなる条件</th><th>高くなる条件</th></tr>
 <tr><td>本数</td><td>月5〜10本の継続</td><td>毎日投稿（体制固定）</td></tr>
 <tr><td>素材</td><td>使う場面が決まっている</td><td>長回し素材から選定</td></tr>
 <tr><td>テロップ等</td><td>要点のみ</td><td>全文＋効果音＋BGM＋表紙</td></tr>
 <tr><td>撮影</td><td>編集のみ</td><td>撮影＋編集</td></tr>
-<tr><td>範囲</td><td>編集だけ</td><td>企画・投稿・改善まで一括</td></tr></table></div>
+<tr><td>範囲</td><td>編集だけ</td><td>企画・投稿・改善まで一括</td></tr></table></div></div>
 <h2>Studio bibitaの料金表と1本あたり換算</h2>
-<table class="price-table">
+<div class="table-wrap"><table class="price-table">
 <tr><th>プラン</th><th>料金（税別）</th><th>1本あたり換算</th></tr>
 <tr><td>ショート動画 月5本</td><td>月額 60,000円〜</td><td>12,000円</td></tr>
 <tr><td>ショート動画 月10本</td><td>月額 110,000円〜</td><td>11,000円</td></tr>
@@ -90,17 +90,17 @@
 <tr><td>編集のみ・単発</td><td>15,000円／本</td><td>15,000円</td></tr>
 <tr><td>撮影＋編集込み・単発</td><td>30,000円〜／本</td><td>30,000円〜</td></tr>
 <tr><td>SNS映像・広告制作（一括）</td><td>月額 200,000〜300,000円〜</td><td>企画〜運用込み</td></tr>
-</table>
+</table></div>
 <p class="note">※ いずれも税別。交通費は別途実費がかかります。内容により変動します。</p>
 <p>この表から分かる通り、編集のみ単発15,000円に対して、月5本プランは1本あたり12,000円換算です。月に4本以上を継続する見込みがあるなら、単発を繰り返すより月額制の方が割安になります。逆に、キャンペーンで1〜2本だけ作りたい、まずは試しに1本作ってみたい、という場合は単発が向いています。</p>
 <h2>単発と月額制、どちらを選ぶべきか</h2>
 <div class="fig"><h3>図解：単発と月額制の比較</h3>
-<table><tr><th>比べる点</th><th>単発</th><th>月額制</th></tr>
+<div class="table-wrap"><table class="price-table"><tr><th>比べる点</th><th>単発</th><th>月額制</th></tr>
 <tr><td>向いている状況</td><td>試しに作りたい／単発キャンペーン</td><td>投稿を継続したい</td></tr>
 <tr><td>1本あたり</td><td>15,000円（編集のみ）</td><td>11,000〜12,000円換算（月5〜10本）</td></tr>
 <tr><td>投稿の安定感</td><td>都度依頼のため間が空きやすい</td><td>納品ペースが決まり止まりにくい</td></tr>
 <tr><td>担当者の理解</td><td>毎回説明が必要になりがち</td><td>世界観・NG表現を共有しやすい</td></tr>
-<tr><td>やめやすさ</td><td>1本で終了できる</td><td>継続前提で設計する</td></tr></table></div>
+<tr><td>やめやすさ</td><td>1本で終了できる</td><td>継続前提で設計する</td></tr></table></div></div>
 <p>ショート動画は、1本の出来よりも「続けられるかどうか」が結果を左右します。編集担当を社内で採用・教育するコストや、繁忙期に投稿が止まってしまうリスクを考えると、継続前提なら月額制の方が安定します。一方で、まだ投稿の方向性が固まっていない段階では、まず単発で数本作って反応を見てから月額に移る進め方も現実的です。</p>
 <h2>見積もり前に決めておくと話が早い5項目</h2>
 <ul class="check">
