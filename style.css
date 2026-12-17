@@ -851,3 +851,8 @@ html.intro-seen .page-hero h1 .ch{animation-delay:calc(.12s + var(--i)*34ms)}
 .sec-head:not(.in) h2{animation:secHeadFailsafe .6s ease 3s forwards}
 @keyframes secHeadFailsafe{to{clip-path:inset(-12% 0 -12% 0);transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){.sec-head:not(.in) h2{animation:none}}
+
+/* svc-card foot overflow fix 2026-12-17 */
+.svc-foot{flex-wrap:wrap}
+.svc-price{white-space:normal;min-width:0}
+.svc-more{flex:none;margin-left:auto}
