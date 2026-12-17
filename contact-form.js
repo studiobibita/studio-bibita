@@ -7,7 +7,8 @@
     '/services/tourism-movie/':'観光思い出記録ムービー事業',
     '/services/wedding/':'ウェディング事業',
     '/services/music-video/':'ミュージックビデオ制作事業',
-    '/tanemaki/':'フォーム営業代行'
+    '/tanemaki/':'フォーム営業代行',
+    '/lp/form-sales/':'フォーム営業代行'
   };
   document.querySelectorAll('[data-contact-form]').forEach(function(form){
     var sel=form.querySelector('[data-biz-select]');
