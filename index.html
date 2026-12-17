@@ -1260,10 +1260,19 @@ var VARIANTS=['','-b','-c'];
 var FADE=700, SHOW=4300; /* next starts at 4.3s -> 0.7s crossfade */
 var cache={};
 function pickFile(name){return name+VARIANTS[Math.floor(Math.random()*VARIANTS.length)];}
-function shuffled(avoidFirst,firstOriginal){
+function shuffled(avoidRecent,firstOriginal){
+  /* one play per work per loop; also keep the previous loop's last 4 works
+     out of the new loop's first 4 slots so nothing repeats close together */
   var a=CLIPS.slice();
   for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
-  if(avoidFirst&&a[0]===avoidFirst){var k=1+Math.floor(Math.random()*(a.length-1));var u=a[0];a[0]=a[k];a[k]=u;}
+  if(avoidRecent&&avoidRecent.length){
+    for(var p=0;p<4;p++){
+      if(avoidRecent.indexOf(a[p])<0)continue;
+      for(var k=4;k<a.length;k++){
+        if(avoidRecent.indexOf(a[k])<0){var u=a[p];a[p]=a[k];a[k]=u;break;}
+      }
+    }
+  }
   return a.map(function(name,idx){
     /* first clip of the page load uses the lighter original cut for a fast start */
     return {name:name,file:(firstOriginal&&idx===0)?name:pickFile(name)};
@@ -1277,8 +1286,17 @@ function seekRandom(v){
 }
 function load(file){
   if(!cache[file]){
-    cache[file]=fetch('/assets/hero-'+file+'.mp4.b64').then(function(r){
-      if(!r.ok)throw new Error(r.status);return r.text();
+    /* clips are stored as base64 split into <=1.6MB parts (.p1, .p2, ...) */
+    var parts=[];
+    for(var pi=1;pi<=6;pi++){
+      parts.push(fetch('/assets/hero-'+file+'.mp4.b64.p'+pi).then(function(r){
+        return r.ok?r.text():'';
+      }).catch(function(){return '';}));
+    }
+    cache[file]=Promise.all(parts).then(function(chunks){
+      var t=chunks.join('');
+      if(!t)throw new Error('empty');
+      return t;
     }).then(function(t){
       var bin=atob(t.trim());var bytes=new Uint8Array(bin.length);
       for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
@@ -1295,7 +1313,7 @@ function schedule(){
 function advance(){
   if(document.hidden){timer=setTimeout(advance,600);return;}
   var nextPos=pos+1, nextOrder=order;
-  if(nextPos>=order.length){nextOrder=shuffled(order[order.length-1].name,false);nextPos=0;}
+  if(nextPos>=order.length){nextOrder=shuffled(order.slice(-4).map(function(e){return e.name;}),false);nextPos=0;}
   var entry=nextOrder[nextPos];
   load(entry.file).then(function(url){
     var incoming=vids[1-front], outgoing=vids[front];

@@ -91,7 +91,7 @@ function frame(){
   }
   if(hero && !reduced && y<vh*1.15){
     var p=Math.min(y/vh,1);
-    heroVideos.forEach(function(v){v.style.transform='translateY('+(y*0.24)+'px) scale('+(1.12+p*0.07)+')';});
+    heroVideos.forEach(function(v){v.style.transform='translateY('+(y*0.24)+'px) scale('+(1.04+p*0.03)+')';});
     if(heroIn){
       heroIn.style.transform='translateY('+(-y*0.14)+'px)';
       heroIn.style.opacity=String(1-p*0.85);
