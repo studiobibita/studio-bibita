@@ -63,7 +63,7 @@ if(!reduced){
 
 /* ---------- scroll engine (single rAF, lerp smoothing) ---------- */
 var header=$('header.site');
-var hero=$('.hero'), heroVideo=$('.bg-video'), heroIn=$('.hero-in');
+var hero=$('.hero'), heroVideos=$$('.bg-video'), heroIn=$('.hero-in');
 var shade=null;
 if(hero && !reduced){ shade=document.createElement('div'); shade.className='hero-shade'; hero.appendChild(shade); }
 var progress=null;
@@ -91,7 +91,7 @@ function frame(){
   }
   if(hero && !reduced && y<vh*1.15){
     var p=Math.min(y/vh,1);
-    if(heroVideo) heroVideo.style.transform='translateY('+(y*0.24)+'px) scale('+(1.12+p*0.07)+')';
+    heroVideos.forEach(function(v){v.style.transform='translateY('+(y*0.24)+'px) scale('+(1.12+p*0.07)+')';});
     if(heroIn){
       heroIn.style.transform='translateY('+(-y*0.14)+'px)';
       heroIn.style.opacity=String(1-p*0.85);
