@@ -663,3 +663,180 @@ html{scroll-behavior:auto}
   .hero .btns .btn{flex:1 1 42%;white-space:normal}
   .hero .btns .btn-gold{flex:1 1 100%}
 }
+
+/* ============================================================
+   PRO MOTION LAYER (2026-12-17) — Awwwards級作り込み
+   transform / opacity / clip-path 中心。バニラCSSのみ。
+   ============================================================ */
+:root{
+--ease-out:cubic-bezier(.22,1,.36,1);
+--ease-expo:cubic-bezier(.16,1,.3,1);
+--ease-io:cubic-bezier(.65,.05,.36,1);
+--gold:#eec26a;
+}
+::selection{background:#eec26a;color:#171106}
+html{scrollbar-color:#3a2f1c #0a0908}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0a0908}
+::-webkit-scrollbar-thumb{background:linear-gradient(#8f6214,#3a2f1c);border-radius:6px;border:2px solid #0a0908}
+section[id],main[id]{scroll-margin-top:76px}
+
+/* film grain（控えめ・静的、GPU負荷なし） */
+body::after{
+content:"";position:fixed;inset:-40px;z-index:2000;pointer-events:none;opacity:.05;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ---------- preloader / intro curtain ---------- */
+.preloader{display:none}
+html.js .preloader{
+display:flex;position:fixed;inset:0;z-index:3000;align-items:center;justify-content:center;
+background:transparent;pointer-events:auto;
+animation:preFailsafe .6s ease 2.6s forwards;
+}
+html.intro-seen .preloader{display:none}
+@keyframes preFailsafe{to{opacity:0;visibility:hidden}}
+.pre-panel{position:absolute;top:0;bottom:0;width:50.5%;background:#070605;transition:transform 1s var(--ease-io)}
+.pre-panel--l{left:0}.pre-panel--r{right:0}
+.preloader.done .pre-panel--l{transform:translateX(-101%)}
+.preloader.done .pre-panel--r{transform:translateX(101%)}
+.preloader.done{pointer-events:none}
+.pre-core{position:relative;z-index:1;text-align:center;transition:opacity .35s ease,transform .35s ease}
+.preloader.done .pre-core{opacity:0;transform:translateY(-14px)}
+.pre-logo{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:.14em;color:#f5efe3;overflow:hidden}
+.pre-logo .ch{display:inline-block;transform:translateY(110%);animation:chUp .9s var(--ease-expo) forwards;animation-delay:calc(var(--i)*45ms)}
+.pre-logo .ch.gold{color:var(--gold)}
+@keyframes chUp{to{transform:none}}
+.pre-sub{margin-top:10px;font-size:.66rem;letter-spacing:.52em;color:#cbbd9f;opacity:0;animation:preFade .8s ease .45s forwards}
+.pre-line{margin:22px auto 0;width:min(240px,60vw);height:1px;background:rgba(238,194,106,.22);overflow:hidden}
+.pre-line i{display:block;height:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:left;animation:preLine 1.05s var(--ease-io) .1s forwards}
+@keyframes preLine{to{transform:scaleX(1)}}
+@keyframes preFade{to{opacity:1}}
+/* intro中はヒーロー演出を止めておき、幕が開いてから再生 */
+html.js:not(.loaded) .hero-anim,
+html.js:not(.loaded) .hero-line,
+html.js:not(.loaded) .hero h1 .gold,
+html.js:not(.loaded) .hero-eyebrow::before{animation-play-state:paused}
+html.intro-seen:not(.loaded) .hero-anim,
+html.intro-seen:not(.loaded) .hero-line{animation-play-state:running}
+
+/* ---------- hero: char reveal / shade / parallax ---------- */
+.hero-shade{position:absolute;inset:0;z-index:1;background:#050403;opacity:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero h1 .ch-wrap{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ch{display:inline-block;transform:translateY(115%) rotate(4deg);opacity:0}
+body.loaded .hero h1 .ch{animation:chReveal 1.15s var(--ease-expo) forwards;animation-delay:calc(var(--base,0s) + var(--i)*55ms)}
+html.intro-seen .hero h1 .ch{animation:chReveal 1.15s var(--ease-expo) forwards;animation-delay:calc(var(--base,0s) + var(--i)*55ms)}
+@keyframes chReveal{0%{transform:translateY(115%) rotate(4deg);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
+.hero h1 .gold .ch{background:linear-gradient(100deg,#eec26a 20%,#fff3d6 50%,#eec26a 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
+body.loaded .hero h1 .gold .ch,html.intro-seen .hero h1 .gold .ch{animation:chReveal 1.15s var(--ease-expo) forwards,goldSheen 5.5s ease-in-out 2s infinite;animation-delay:calc(var(--base,0s) + var(--i)*55ms),2s}
+.hero video.bg-video{transform:scale(1.12);will-change:transform}
+body.loaded .hero video.bg-video{animation:heroScaleIn 2.4s var(--ease-expo) both}
+@keyframes heroScaleIn{from{transform:scale(1.22)}to{transform:scale(1.12)}}
+.hero-in{will-change:transform,opacity}
+.scroll-cue{z-index:3;transition:opacity .4s ease}
+.scroll-cue span{display:inline-block;animation:cueFloat 2.2s ease-in-out infinite}
+@keyframes cueFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---------- marquee band ---------- */
+.marquee{overflow:hidden;background:#070605;border-top:1px solid rgba(238,194,106,.18);border-bottom:1px solid rgba(238,194,106,.18);padding:20px 0;position:relative}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,#070605,transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,#070605,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marqueeMove 36s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-set{display:flex;align-items:center;flex-shrink:0}
+.marquee-set span{font-family:"Shippori Mincho",serif;font-size:1.05rem;letter-spacing:.22em;color:#d8cdb4;padding:0 26px;white-space:nowrap}
+.marquee-set i{color:var(--gold);font-style:normal;font-size:.7rem}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+
+/* ---------- scroll progress / header hide ---------- */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:1200;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#8f6214,var(--gold),#fff3d6);pointer-events:none}
+header.site{transition:transform .5s var(--ease-out),box-shadow .3s ease,background .3s ease}
+header.site.hide{transform:translateY(-102%)}
+
+/* ---------- section head line draw / reveal variants ---------- */
+.sec-head .en::after{transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease-expo) .25s}
+.sec-head.in .en::after{transform:scaleX(1)}
+.sec-head h2{clip-path:inset(0 0 100% 0);transform:translateY(26px);opacity:0;transition:clip-path 1.05s var(--ease-expo) .1s,transform 1.05s var(--ease-expo) .1s,opacity .7s ease .1s}
+.sec-head.in h2{clip-path:inset(-12% 0 -12% 0);transform:none;opacity:1}
+html:not(.js) .sec-head h2{clip-path:none;transform:none;opacity:1}
+.reveal{transition:opacity .95s var(--ease-out),transform .95s var(--ease-out),clip-path 1.05s var(--ease-expo);transition-delay:var(--d,0s)}
+.reveal-clip{clip-path:inset(0 0 100% 0);transform:translateY(20px)}
+.reveal-clip.in{clip-path:inset(-4% 0 -4% 0)}
+/* 画像クリップリビール＋パララックス変数 */
+.svc-visual img,.reel-facade img,.biz figure img{transform:translateY(var(--py,0px)) scale(1.14)}
+.svc-card:hover .svc-visual img{transform:translateY(var(--py,0px)) scale(1.2)}
+.reel-facade:hover img{transform:translateY(var(--py,0px)) scale(1.2)}
+.biz figure:hover img{transform:translateY(var(--py,0px)) scale(1.2)}
+.svc-visual,.reel-card,.biz figure{clip-path:inset(0 0 0 0)}
+
+/* ---------- stats ---------- */
+.stats-bar{position:relative}
+.stats-bar::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),#fff3d6,var(--gold));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease-expo) .2s;z-index:1}
+.stats-bar.in::before{transform:scaleX(1)}
+.stat{transition:background .4s ease}
+.stat:hover{background:linear-gradient(165deg,#211a10,#100d09)}
+.stat-num{display:inline-block}
+
+/* ---------- micro interactions ---------- */
+nav.main a:not(.cta),footer.site nav a,.crumb a{position:relative}
+nav.main a:not(.cta)::after,footer.site nav a::after{
+content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:var(--gold);
+transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease-expo)}
+footer.site nav a::after{left:0;right:0;bottom:2px}
+nav.main a:not(.cta):hover::after,footer.site nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{will-change:transform}
+.btn-gold{box-shadow:0 0 0 rgba(238,194,106,0)}
+.btn-gold:hover{box-shadow:0 16px 38px rgba(238,194,106,.28)}
+.svc-card,.reel-card,.plan-card,.work,.link-card{will-change:transform;transform-style:preserve-3d}
+.tilting{transition:transform .18s ease-out,border-color .3s ease,box-shadow .35s ease!important}
+.magnetic{transition:transform .25s ease-out,background .25s ease,border-color .25s ease,box-shadow .25s ease}
+
+/* cursor glow + ring (PC / fine pointer only, JS生成) */
+.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;
+background:radial-gradient(circle,rgba(238,194,106,.075),transparent 62%);will-change:transform}
+.cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(238,194,106,.65);border-radius:50%;pointer-events:none;z-index:1500;will-change:transform;transition:width .3s var(--ease-out),height .3s var(--ease-out),margin .3s var(--ease-out),background .3s ease,border-color .3s ease}
+.cursor-ring.on{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(238,194,106,.1);border-color:rgba(238,194,106,.9)}
+@media (pointer:coarse){.cursor-glow,.cursor-ring{display:none}}
+
+/* ---------- FAQ smooth ---------- */
+.faq details .faq-body,.faq-list details .faq-body{overflow:hidden}
+.faq summary,.faq-list summary{transition:color .25s ease}
+.faq summary:hover,.faq-list summary:hover{color:var(--gold)}
+
+/* ---------- page hero / article (subpages) ---------- */
+.page-hero h1 .ch-wrap{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.page-hero h1 .ch{display:inline-block;transform:translateY(115%);opacity:0;animation:chReveal 1s var(--ease-expo) forwards;animation-delay:calc(.15s + var(--i)*34ms)}
+.article h2::after{transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease-expo) .2s;width:64px}
+.article h2.in::after{transform:scaleX(1)}
+.lead-box,.cta-box{position:relative}
+.cta-box::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(238,194,106,.12) 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;pointer-events:none;transition:background-position 1.4s var(--ease-io)}
+.cta-box.in::after{background-position:-120% 0}
+
+/* ---------- view transitions (対応ブラウザのみ) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s var(--ease-io) both}
+::view-transition-new(root){animation:vtIn .45s var(--ease-out) both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- reduced motion: 完全無効 ---------- */
+@media (prefers-reduced-motion: reduce){
+.preloader,.cursor-glow,.cursor-ring,.scroll-progress{display:none!important}
+.hero h1 .ch,.page-hero h1 .ch{transform:none!important;opacity:1!important;animation:none!important}
+.hero h1 .gold .ch{background:none;color:var(--gold)}
+.sec-head h2{clip-path:none;transform:none;opacity:1}
+.sec-head .en::after,.stats-bar::before,.article h2::after{transform:scaleX(1)}
+.reveal-clip{clip-path:none}
+.svc-visual img,.reel-facade img,.biz figure img{transform:none}
+.marquee-track{animation:none}
+body::after{display:none}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+/* pro motion fixes: 文字リビール時は行単位アニメを止める（二重防止） */
+html.js .hero h1 .hero-line{animation:none;overflow:visible}
+html.js .hero h1 .gold{animation:none}
+.page-hero h1 .ch{animation-delay:calc(1.25s + var(--i)*34ms)}
+html.intro-seen .page-hero h1 .ch{animation-delay:calc(.12s + var(--i)*34ms)}
+@media (prefers-reduced-motion: reduce){.page-hero h1 .ch{animation-delay:0s!important}}

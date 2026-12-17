@@ -214,8 +214,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/style.css" />
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(sessionStorage.getItem("sb-intro"))d.classList.add("intro-seen");}catch(e){}setTimeout(function(){document.body&&document.body.classList.add("loaded");var p=document.querySelector(".preloader");if(p)p.classList.add("done");},3200);})();</script>
+
 </head>
 <body>
+<div class="preloader" aria-hidden="true"><div class="pre-panel pre-panel--l"></div><div class="pre-panel pre-panel--r"></div><div class="pre-core"><div class="pre-logo"><span class="ch" style="--i:0">S</span><span class="ch" style="--i:1">t</span><span class="ch" style="--i:2">u</span><span class="ch" style="--i:3">d</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">o</span><span class="ch" style="--i:6">&nbsp;</span><span class="ch gold" style="--i:7">b</span><span class="ch gold" style="--i:8">i</span><span class="ch gold" style="--i:9">b</span><span class="ch gold" style="--i:10">i</span><span class="ch gold" style="--i:11">t</span><span class="ch gold" style="--i:12">a</span></div><div class="pre-sub">KANSAI FILM &amp; VIDEO PRODUCTION</div><div class="pre-line"><i></i></div></div></div>
 
 <header class="site">
 <div class="wrap site-in">
@@ -253,6 +256,8 @@
 </div>
 <a class="scroll-cue" href="#showreel" aria-label="制作実績へスクロール"><span>SCROLL</span></a>
 </div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-set" aria-hidden="true"><span>動画編集</span><i>◆</i><span>SNS映像・広告制作</span><i>◆</i><span>観光ムービー</span><i>◆</i><span>ドキュメンタリー</span><i>◆</i><span>ウェディング</span><i>◆</i><span>想い出映像</span><i>◆</i><span>音楽制作</span><i>◆</i><span>フォーム営業代行</span><i>◆</i></div><div class="marquee-set" aria-hidden="true"><span>動画編集</span><i>◆</i><span>SNS映像・広告制作</span><i>◆</i><span>観光ムービー</span><i>◆</i><span>ドキュメンタリー</span><i>◆</i><span>ウェディング</span><i>◆</i><span>想い出映像</span><i>◆</i><span>音楽制作</span><i>◆</i><span>フォーム営業代行</span><i>◆</i></div></div></div>
 
 <!-- SHOWREEL -->
 <section id="showreel" class="showreel-sec">
@@ -1159,78 +1164,8 @@ btn.replaceWith(f);
 });
 });
 
-/* top page motion */
-(function(){
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var header=document.querySelector('header.site');
-var heroVideo=document.querySelector('.bg-video');
-var ticking=false;
-function onScroll(){
-  if(header){header.classList.toggle('scrolled',window.scrollY>24);}
-  if(heroVideo&&!reduced&&window.scrollY<window.innerHeight){
-    heroVideo.style.transform='translateY('+(window.scrollY*0.22)+'px) scale(1.06)';
-  }
-  ticking=false;
-}
-window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
-onScroll();
-
-function countUp(el){
-  var target=parseFloat(el.getAttribute('data-count'));
-  var dec=parseInt(el.getAttribute('data-decimals')||'0',10);
-  if(reduced){el.textContent=target.toLocaleString('ja-JP',{minimumFractionDigits:dec,maximumFractionDigits:dec});return;}
-  var dur=1500,start=null;
-  function frame(t){
-    if(!start)start=t;
-    var p=Math.min((t-start)/dur,1);
-    var eased=1-Math.pow(1-p,3);
-    var v=target*eased;
-    el.textContent=v.toLocaleString('ja-JP',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-    if(p<1)requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-
-var groups=[
- ['.sec-head',''],
- ['.reel-card','reveal-zoom'],
- ['.svc-card',''],
- ['.biz','reveal-left'],
- ['.stats-bar','reveal-zoom'],
- ['.group-head','reveal-left'],
- ['.work',''],
- ['.plan-card',''],
- ['#price table.price',''],
- ['.step',''],
- ['.faq details','reveal-left'],
- ['.contact-box','reveal-zoom']
-];
-var targets=[];
-groups.forEach(function(g){
-  document.querySelectorAll(g[0]).forEach(function(el,i){
-    el.classList.add('reveal');
-    if(g[1])el.classList.add(g[1]);
-    el.style.setProperty('--d',((i%4)*0.09)+'s');
-    targets.push(el);
-  });
-});
-if(!('IntersectionObserver' in window)||reduced){
-  targets.forEach(function(el){el.classList.add('in');});
-  document.querySelectorAll('[data-count]').forEach(countUp);
-  return;
-}
-var io=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      e.target.querySelectorAll('[data-count]').forEach(countUp);
-      io.unobserve(e.target);
-    }
-  });
-},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
-targets.forEach(function(el){io.observe(el);});
-})();
 </script>
 <script>document.querySelectorAll('img[data-b64]').forEach(function(im){fetch(im.dataset.b64).then(function(r){return r.text()}).then(function(t){im.src='data:image/jpeg;base64,'+t.trim()}).catch(function(){})});</script>
+<script src="/motion.js" defer></script>
 </body>
 </html>
