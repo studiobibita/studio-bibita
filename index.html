@@ -1244,7 +1244,7 @@
 <a href="/services/sns-video/">SNS動画制作</a><a href="/services/recruiting-video/">採用動画制作</a><a href="/services/video-editing/">動画編集代行</a><a href="/services/tourism-movie/">観光ムービー制作</a><a href="/services/wedding/">ウェディング映像</a><a href="/services/music-video/">ミュージックビデオ制作</a><a href="/area/hyogo/">兵庫の映像制作</a><a href="/area/osaka/">大阪の映像制作</a><a href="/area/kansai/">関西の映像制作</a><a href="/works/">制作実績</a><a href="/price-guide/">料金の考え方</a><a href="/faq/">よくある質問</a><a href="/column/">コラム</a><a href="/tanemaki/">フォーム営業代行</a>
 </nav>
 <script>
-/* Hero background: all portfolio works shuffled on every page load, reshuffled each loop.
+/* Hero background: landscape portfolio works shuffled on every page load, reshuffled each loop.
    Two stacked <video> elements crossfade (0.7s) like the previous single-file version. */
 (function(){
 var vids=Array.prototype.slice.call(document.querySelectorAll('.bg-video'));
@@ -1252,7 +1252,7 @@ if(!vids.length)return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){
   vids.forEach(function(v){v.remove();});return;
 }
-var CLIPS=['tourism','wedding','mv','morishima','shichi','documentary','kanton-potato','kanton-tiktok','kanton-mystory','hongwanji','editing','bike','kaiking','endroll1','wedding-digest','endroll2','shisha-pv','esports-pv','utattemita','tt-lapotcha','tt-okuman','tt-mirirouge','tt-karutabi','tt-okhoken','tt-loungeaten','ig-mirrora','ig-hitokuchi'];
+var CLIPS=['tourism','wedding','mv','morishima','shichi','documentary','kanton-potato','kanton-tiktok','kanton-mystory','hongwanji','editing','bike','kaiking','endroll1','wedding-digest','endroll2','shisha-pv','utattemita'];
 var FADE=700, SHOW=4300; /* 5s clip, next starts at 4.3s -> 0.7s crossfade */
 var cache={};
 function shuffled(avoidFirst){
