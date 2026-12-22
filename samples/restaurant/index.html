@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>炭火 燈（すみび あかり）｜心斎橋の炭火焼肉・和食</title>
+<meta name="description" content="心斎橋の炭火焼肉「炭火 燈」。厳選和牛を備長炭で焼き上げる、灯りに包まれる大人の隠れ家。個室完備、コース・記念日・接待に。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#100d0b; --char:#171310; --char2:#1e1915;
+  --ink:#f3ead9; --ink2:#cbbfa8; --muted:#9a8d78;
+  --flame:#e86a2c; --flame2:#ff8a3d; --ember:#c94f1e; --gold:#c9a86a; --gold2:#e6c98c;
+  --line:rgba(201,168,106,.22); --line2:rgba(243,234,217,.12);
+  --serif:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  --latin:"Cormorant Garamond",serif;
+  --ease:cubic-bezier(.22,1,.36,1); --ease2:cubic-bezier(.65,0,.35,1);
+  --header-h:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 8px)}
+html.loading{overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.9;letter-spacing:.06em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:var(--flame);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0a0908}::-webkit-scrollbar-thumb{background:#3a2f24;border-radius:5px}::-webkit-scrollbar-thumb:hover{background:var(--ember)}
+
+/* ---------- grain / ambient ---------- */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;background:linear-gradient(90deg,var(--ember),var(--flame2),var(--gold2));box-shadow:0 0 12px rgba(232,106,44,.7)}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center}
+#loader .curtain{position:absolute;top:0;height:100%;width:50.5%;background:#070605;transition:transform 1.15s var(--ease2)}
+#loader .curtain.l{left:0}#loader .curtain.r{right:0}
+#loader.done .curtain.l{transform:translateX(-101%)}
+#loader.done .curtain.r{transform:translateX(101%)}
+#loader .inner{position:relative;z-index:2;text-align:center;transition:opacity .5s ease,transform .5s ease}
+#loader.done .inner{opacity:0;transform:translateY(-14px)}
+.flame-mark{width:54px;height:72px;margin:0 auto 26px;position:relative}
+.flame-mark svg{width:100%;height:100%;overflow:visible}
+.flame-mark .f-outer{fill:url(#flameGrad);transform-origin:50% 92%;animation:flick 1.6s ease-in-out infinite}
+.flame-mark .f-inner{fill:#ffd9a0;transform-origin:50% 92%;animation:flick 1.1s ease-in-out infinite reverse}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1.5deg)}30%{transform:scale(1.06,1.12) rotate(1.8deg)}55%{transform:scale(.96,1.04) rotate(-2.4deg)}75%{transform:scale(1.03,1.09) rotate(1deg)}}
+.flame-glow{position:absolute;inset:-46px;background:radial-gradient(circle,rgba(232,106,44,.42),transparent 65%);animation:pulseGlow 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes pulseGlow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.loader-brand{font-family:var(--serif);font-size:clamp(2rem,6vw,3.2rem);font-weight:600;letter-spacing:.42em;text-indent:.42em;display:flex;justify-content:center}
+.loader-brand span{opacity:0;filter:blur(10px);transform:translateY(10px);animation:lightUp .9s var(--ease) forwards;text-shadow:0 0 0 transparent}
+.loader-brand span:nth-child(1){animation-delay:.15s}.loader-brand span:nth-child(2){animation-delay:.38s}
+.loader-brand span:nth-child(3){animation-delay:.68s;color:var(--gold2)}
+@keyframes lightUp{to{opacity:1;filter:blur(0);transform:none;text-shadow:0 0 26px rgba(255,138,61,.55)}}
+.loader-sub{margin-top:16px;font-family:var(--latin);font-size:.78rem;letter-spacing:.52em;text-indent:.52em;color:var(--muted);opacity:0;animation:fadeIn 1s ease .95s forwards}
+.loader-line{width:0;height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:growLine 1.3s var(--ease) .7s forwards}
+@keyframes growLine{to{width:210px}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:110;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4.5vw,56px);transition:background .5s ease,border-color .5s ease,backdrop-filter .5s ease,height .5s ease;border-bottom:1px solid transparent}
+header.scrolled{height:64px;background:rgba(10,9,8,.82);backdrop-filter:blur(16px) saturate(1.2);border-bottom-color:var(--line)}
+.logo{display:flex;align-items:center;gap:14px;z-index:2}
+.logo-mark{width:26px;height:34px;flex:none}
+.logo-mark svg{width:100%;height:100%;overflow:visible}
+.logo-text{font-family:var(--serif);font-size:1.28rem;font-weight:700;letter-spacing:.34em;line-height:1}
+.logo-text em{font-style:normal;color:var(--gold2)}
+.logo-sub{display:block;font-family:var(--latin);font-size:.58rem;letter-spacing:.44em;color:var(--muted);margin-top:5px;font-weight:500}
+nav.main{display:flex;align-items:center;gap:clamp(20px,3vw,42px)}
+nav.main a{font-family:var(--serif);font-size:.92rem;letter-spacing:.22em;position:relative;padding:6px 0;color:var(--ink2);transition:color .3s}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--flame),var(--gold2));transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav.main a:hover{color:#fff}nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);letter-spacing:.26em;text-indent:.1em;padding:15px 34px;border:1px solid var(--gold);color:var(--gold2);position:relative;overflow:hidden;transition:color .45s ease;font-size:.95rem;background:transparent}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--ember),var(--flame),#b98a3e);transform:translateY(101%);transition:transform .55s var(--ease);z-index:0}
+.btn:hover{color:#fff}.btn:hover::before{transform:translateY(0)}
+.btn>*{position:relative;z-index:1}
+.btn.solid{background:linear-gradient(120deg,var(--ember),var(--flame));border-color:transparent;color:#fff;box-shadow:0 10px 34px rgba(201,79,30,.35)}
+.btn.solid::before{background:linear-gradient(120deg,#a83e14,var(--ember))}
+.btn.small{padding:11px 26px;font-size:.86rem}
+.burger{display:none;width:44px;height:44px;position:relative;z-index:3}
+.burger span{position:absolute;left:10px;width:24px;height:1.5px;background:var(--ink);transition:.45s var(--ease)}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px;width:17px}.burger span:nth-child(3){top:28px}
+body.menu-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0;transform:translateX(-8px)}
+body.menu-open .burger span:nth-child(3){top:22px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:105;background:radial-gradient(120% 90% at 80% 0%,rgba(201,79,30,.22),transparent 55%),rgba(8,7,6,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;clip-path:circle(0% at calc(100% - 44px) 38px);transition:clip-path .8s var(--ease2);visibility:hidden}
+body.menu-open .mobile-menu{clip-path:circle(150% at calc(100% - 44px) 38px);visibility:visible}
+.mobile-menu a.mlink{font-family:var(--serif);font-size:1.7rem;letter-spacing:.4em;text-indent:.4em;padding:10px;color:var(--ink);opacity:0;transform:translateY(18px);transition:.6s var(--ease)}
+body.menu-open .mobile-menu a.mlink{opacity:1;transform:none}
+.mobile-menu a.mlink small{display:block;text-align:center;font-family:var(--latin);font-size:.62rem;letter-spacing:.5em;color:var(--gold);margin-top:2px}
+.mobile-menu .btn{margin-top:26px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-12% 0;z-index:-3;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:heroZoom 9s var(--ease) forwards;filter:saturate(1.05)}
+@keyframes heroZoom{to{transform:scale(1.02)}}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(10,9,8,.62) 0%,rgba(10,9,8,.18) 34%,rgba(10,9,8,.42) 62%,rgba(10,9,8,.96) 100%),linear-gradient(90deg,rgba(10,9,8,.72),transparent 58%),radial-gradient(70% 55% at 72% 68%,rgba(232,106,44,.20),transparent 65%)}
+#embers{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.steam{position:absolute;bottom:16%;width:130px;height:340px;pointer-events:none;opacity:.5;filter:blur(14px);background:radial-gradient(50% 50% at 50% 50%,rgba(255,240,220,.35),transparent 70%);animation:steamRise 7s ease-in-out infinite}
+.steam.s1{right:22%}.steam.s2{right:34%;animation-delay:2.4s;height:280px}.steam.s3{right:13%;animation-delay:4.2s}
+@keyframes steamRise{0%{transform:translateY(50px) translateX(0) scaleX(1);opacity:0}35%{opacity:.55}100%{transform:translateY(-190px) translateX(38px) scaleX(1.7);opacity:0}}
+.hero-inner{width:100%;max-width:1380px;margin:0 auto;padding:calc(var(--header-h) + 40px) clamp(22px,5vw,64px) clamp(96px,13vh,140px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero-copy{max-width:640px}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;font-family:var(--latin);letter-spacing:.48em;font-size:.74rem;color:var(--gold2);text-transform:uppercase}
+.hero-eyebrow::before{content:"";width:52px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.5rem,6.4vw,4.9rem);line-height:1.42;letter-spacing:.14em;margin:26px 0 8px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .line>span{display:inline-block;transform:translateY(115%);transition:transform 1.25s var(--ease)}
+body.loaded .hero h1 .line>span{transform:none}
+.hero h1 .line:nth-child(2)>span{transition-delay:.16s}
+.hero h1 .line:nth-child(3)>span{transition-delay:.32s}
+.hero h1 .accent{color:transparent;background:linear-gradient(115deg,var(--gold2),var(--flame2) 55%,var(--gold));-webkit-background-clip:text;background-clip:text}
+.hero-lead{color:var(--ink2);font-size:clamp(.95rem,1.4vw,1.06rem);max-width:520px;margin-top:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.1s var(--ease)}
+body.loaded .fade-up{opacity:1;transform:none}
+body.loaded .d1{transition-delay:.35s}body.loaded .d2{transition-delay:.55s}body.loaded .d3{transition-delay:.75s}body.loaded .d4{transition-delay:.95s}
+.hero-vertical{writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.52em;font-size:clamp(1rem,1.8vw,1.35rem);color:rgba(243,234,217,.92);display:flex;align-items:center;gap:22px;flex:none;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.hero-vertical .v-line{width:1px;height:150px;background:linear-gradient(180deg,transparent,var(--gold),transparent);position:relative;overflow:hidden}
+.hero-vertical .v-line::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:vDrop 2.6s ease-in-out infinite}
+@keyframes vDrop{to{top:115%}}
+.hero-vertical .v-ch{display:inline-block;opacity:0;filter:blur(8px);animation:lightUp 1s var(--ease) forwards}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--latin);font-size:.66rem;letter-spacing:.5em;text-indent:.5em;color:var(--ink2);z-index:2}
+.scroll-hint i{width:1px;height:52px;background:rgba(243,234,217,.25);position:relative;overflow:hidden;display:block}
+.scroll-hint i::after{content:"";position:absolute;left:0;top:-45%;width:100%;height:45%;background:var(--flame2);animation:vDrop 1.9s ease-in-out infinite}
+.hero-badge{position:absolute;right:clamp(20px,4vw,54px);top:calc(var(--header-h) + 26px);writing-mode:vertical-rl;border:1px solid var(--line);padding:18px 10px;font-family:var(--serif);letter-spacing:.4em;font-size:.82rem;color:var(--gold2);background:rgba(10,9,8,.35);backdrop-filter:blur(6px)}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0d0a08,#171009,#0d0a08);overflow:hidden;padding:20px 0;position:relative}
+.marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--serif);font-size:1.05rem;letter-spacing:.42em;white-space:nowrap;padding-right:18px;color:var(--ink2)}
+.marquee-track b{color:var(--flame2);font-weight:400;padding-right:18px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- sections common ---------- */
+section{position:relative}
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(84px,11vw,150px) clamp(22px,5vw,64px)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(44px,6vw,76px);flex-wrap:wrap}
+.sec-label{font-family:var(--latin);letter-spacing:.5em;font-size:.72rem;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.sec-label::before{content:"";width:44px;height:1px;background:var(--flame)}
+.sec-title{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.2vw,3.1rem);letter-spacing:.16em;line-height:1.5;margin-top:18px}
+.sec-title em{font-style:normal;color:var(--flame2)}
+.sec-note{color:var(--muted);max-width:400px;font-size:.94rem}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .95s ease,transform 1.05s var(--ease);transition-delay:var(--rd,0s)}
+.reveal.in{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-52px);transition:opacity .95s ease,transform 1.1s var(--ease);transition-delay:var(--rd,0s)}
+.reveal-r{opacity:0;transform:translateX(52px);transition:opacity .95s ease,transform 1.1s var(--ease);transition-delay:var(--rd,0s)}
+.reveal-l.in,.reveal-r.in{opacity:1;transform:none}
+.clip-reveal{clip-path:inset(0 0 100% 0);transition:clip-path 1.35s var(--ease2);transition-delay:var(--rd,0s)}
+.clip-reveal.in{clip-path:inset(0 0 0% 0)}
+.clip-reveal img{transform:scale(1.22);transition:transform 1.8s var(--ease)}
+.clip-reveal.in img{transform:scale(1)}
+.v-text{writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.44em}
+
+/* ---------- intro / about ---------- */
+.about{background:radial-gradient(60% 50% at 12% 18%,rgba(201,79,30,.10),transparent 60%),var(--bg)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,90px);align-items:center}
+.about-imgs{position:relative;padding-bottom:88px}
+.about-imgs .main-img{aspect-ratio:4/5;overflow:hidden}
+.about-imgs .main-img img,.about-imgs .sub-img img{width:100%;height:100%;object-fit:cover}
+.about-imgs .sub-img{position:absolute;right:-8px;bottom:0;width:52%;aspect-ratio:4/3;overflow:hidden;border:6px solid var(--bg);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.about-imgs .v-cap{position:absolute;left:-14px;top:34px;color:var(--gold2);font-size:.95rem;text-shadow:0 4px 18px rgba(0,0,0,.8);z-index:2}
+.about-copy p{color:var(--ink2);margin-bottom:22px;font-size:.99rem}
+.about-copy p strong{color:var(--ink);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;border-top:1px solid var(--line);padding-top:34px}
+.stat .num{font-family:var(--latin);font-size:2.5rem;font-weight:600;color:var(--gold2);line-height:1}
+.stat .num small{font-size:1.05rem;color:var(--flame2)}
+.stat .cap{font-size:.78rem;color:var(--muted);letter-spacing:.2em;margin-top:10px}
+
+/* ---------- kodawari horizontal ---------- */
+.kodawari{background:linear-gradient(180deg,var(--bg),#130e0a 55%,var(--bg));overflow:hidden}
+.kodawari .wrap{padding-bottom:40px}
+.hscroll{display:flex;gap:26px;overflow-x:auto;padding:14px clamp(22px,5vw,64px) 54px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll.dragging{cursor:grabbing;scroll-snap-type:none}
+.k-card{flex:0 0 min(430px,84vw);scroll-snap-align:start;position:relative;background:var(--char);border:1px solid var(--line2);overflow:hidden;transition:border-color .5s,transform .6s var(--ease)}
+.k-card:hover{border-color:var(--line);transform:translateY(-8px)}
+.k-card .ph{aspect-ratio:16/11;overflow:hidden;position:relative}
+.k-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .8s}
+.k-card:hover .ph img{transform:scale(1.1);filter:saturate(1.15)}
+.k-card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,9,8,.72))}
+.k-num{position:absolute;top:16px;left:20px;z-index:2;font-family:var(--latin);font-size:2.1rem;font-weight:600;color:rgba(243,234,217,.92);text-shadow:0 4px 20px rgba(0,0,0,.7)}
+.k-num small{display:block;font-size:.6rem;letter-spacing:.44em;color:var(--gold2)}
+.k-body{padding:30px 30px 36px}
+.k-body h3{font-family:var(--serif);font-size:1.42rem;font-weight:600;letter-spacing:.2em;margin-bottom:14px}
+.k-body h3 em{font-style:normal;color:var(--flame2)}
+.k-body p{color:var(--muted);font-size:.92rem}
+.k-v{position:absolute;right:18px;top:96px;z-index:2;color:rgba(243,234,217,.85);font-size:.85rem;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.hint-row{display:flex;align-items:center;gap:18px;padding:0 clamp(22px,5vw,64px) clamp(70px,9vw,110px);color:var(--muted);font-size:.8rem;letter-spacing:.3em}
+.hint-row .bar{flex:1;height:1px;background:var(--line2);position:relative;overflow:hidden}
+.hint-row .bar i{position:absolute;left:0;top:0;height:100%;width:18%;background:linear-gradient(90deg,var(--ember),var(--gold2));transition:width .25s ease}
+
+/* ---------- big quote band ---------- */
+.quote-band{position:relative;padding:clamp(110px,16vw,190px) 22px;overflow:hidden;text-align:center;isolation:isolate}
+.quote-band .bg{position:absolute;inset:-16% 0;z-index:-2;will-change:transform}
+.quote-band .bg img{width:100%;height:100%;object-fit:cover}
+.quote-band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(65% 80% at 50% 50%,rgba(10,9,8,.42),rgba(10,9,8,.9))}
+.quote-band .v-big{writing-mode:vertical-rl;margin:0 auto;font-family:var(--serif);font-size:clamp(1.7rem,4.6vw,3rem);font-weight:600;letter-spacing:.5em;line-height:2.1;text-shadow:0 6px 34px rgba(0,0,0,.85)}
+.quote-band .v-big em{font-style:normal;color:var(--flame2)}
+.quote-band p{margin-top:36px;color:var(--ink2);letter-spacing:.3em;font-size:.88rem}
+
+/* ---------- course tabs ---------- */
+.course{background:var(--bg2)}
+.tabs{display:flex;gap:0;border:1px solid var(--line);width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:52px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-family:var(--serif);letter-spacing:.26em;text-indent:.12em;padding:16px 34px;font-size:1rem;color:var(--muted);white-space:nowrap;position:relative;transition:color .4s,background .4s}
+.tab+.tab{border-left:1px solid var(--line2)}
+.tab.active{color:#fff;background:linear-gradient(120deg,rgba(201,79,30,.9),rgba(232,106,44,.75))}
+.tab:not(.active):hover{color:var(--gold2)}
+.course-panel{display:none}
+.course-panel.active{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(36px,5vw,72px);align-items:start;animation:panelIn .8s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.course-ph{position:relative;overflow:hidden;aspect-ratio:4/4.6}
+.course-ph img{width:100%;height:100%;object-fit:cover;animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1.5%)}}
+.course-ph .price-tag{position:absolute;left:0;bottom:28px;background:rgba(10,9,8,.82);backdrop-filter:blur(8px);border-left:3px solid var(--flame);padding:14px 26px}
+.course-ph .price-tag .p{font-family:var(--latin);font-size:1.9rem;font-weight:600;color:var(--gold2);line-height:1.15}
+.course-ph .price-tag .c{font-size:.74rem;letter-spacing:.3em;color:var(--ink2)}
+.course-info h3{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;letter-spacing:.18em;line-height:1.55}
+.course-info .desc{color:var(--muted);margin:18px 0 32px;font-size:.95rem}
+.menu-list{list-style:none}
+.menu-list li{display:flex;align-items:baseline;gap:14px;padding:15px 2px;border-bottom:1px dotted rgba(201,168,106,.3);opacity:0;transform:translateX(24px)}
+.course-panel.active .menu-list li{animation:itemIn .7s var(--ease) forwards;animation-delay:calc(var(--i)*.09s + .15s)}
+@keyframes itemIn{to{opacity:1;transform:none}}
+.menu-list .dish{font-family:var(--serif);letter-spacing:.14em;font-size:1.02rem;white-space:nowrap}
+.menu-list .dots{flex:1;border-bottom:1px dotted rgba(154,141,120,.35);transform:translateY(-4px)}
+.menu-list .note{color:var(--muted);font-size:.82rem;text-align:right}
+.course-info .btn{margin-top:36px}
+
+/* ---------- gallery ---------- */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.g-item{position:relative;overflow:hidden;cursor:pointer}
+.g-item.tall{grid-row:span 2}.g-item.wide{grid-column:span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.15s var(--ease),filter .8s}
+.g-item:hover img{transform:scale(1.13) rotate(.6deg);filter:saturate(1.18) brightness(1.05)}
+.g-item figcaption{position:absolute;inset:auto 0 0;padding:52px 24px 20px;background:linear-gradient(180deg,transparent,rgba(8,6,5,.9));transform:translateY(38%);opacity:0;transition:.6s var(--ease)}
+.g-item:hover figcaption{transform:none;opacity:1}
+.g-item figcaption .t{font-family:var(--serif);font-size:1.14rem;letter-spacing:.2em}
+.g-item figcaption .s{font-size:.78rem;color:var(--gold2);letter-spacing:.24em;margin-top:4px}
+.g-item::before{content:"";position:absolute;inset:14px;border:1px solid rgba(230,201,140,0);z-index:2;transition:.55s ease;pointer-events:none}
+.g-item:hover::before{border-color:rgba(230,201,140,.55);inset:12px}
+
+/* ---------- rooms ---------- */
+.rooms{background:linear-gradient(180deg,var(--bg),#120d09 60%,var(--bg))}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.room{background:var(--char);border:1px solid var(--line2);overflow:hidden;transition:transform .6s var(--ease),border-color .5s,box-shadow .6s}
+.room:hover{transform:translateY(-10px);border-color:var(--line);box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.room .ph{aspect-ratio:16/10.5;overflow:hidden;position:relative}
+.room .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.room:hover .ph img{transform:scale(1.1)}
+.room .cap-badge{position:absolute;top:16px;right:16px;background:rgba(10,9,8,.78);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--gold2);font-size:.76rem;letter-spacing:.24em;padding:7px 14px}
+.room .body{padding:30px 30px 36px}
+.room h3{font-family:var(--serif);font-size:1.34rem;font-weight:600;letter-spacing:.22em}
+.room h3 small{display:block;font-family:var(--latin);font-size:.64rem;letter-spacing:.48em;color:var(--gold);margin-top:8px;font-weight:500}
+.room p{color:var(--muted);font-size:.91rem;margin-top:16px}
+.room ul{list-style:none;margin-top:20px;border-top:1px solid var(--line2);padding-top:18px;display:grid;gap:8px;font-size:.86rem;color:var(--ink2)}
+.room ul li::before{content:"—";color:var(--flame2);margin-right:10px}
+
+/* ---------- voices slider ---------- */
+.voices{background:radial-gradient(55% 70% at 50% 0%,rgba(201,79,30,.12),transparent 62%),var(--bg2);overflow:hidden}
+.slider{position:relative;max-width:860px;margin:0 auto;text-align:center}
+.slides{position:relative;min-height:330px}
+.slide{position:absolute;inset:0;opacity:0;transform:translateY(26px) scale(.985);transition:opacity .85s ease,transform .95s var(--ease);pointer-events:none;padding:0 8px}
+.slide.active{opacity:1;transform:none;pointer-events:auto;position:relative}
+.slide .stars{color:var(--gold2);letter-spacing:.5em;text-indent:.5em;font-size:1.05rem}
+.slide blockquote{font-family:var(--serif);font-size:clamp(1.22rem,2.7vw,1.72rem);line-height:2.05;letter-spacing:.12em;margin:30px 0 28px;font-weight:500}
+.slide blockquote em{font-style:normal;color:var(--flame2)}
+.slide .who{color:var(--muted);font-size:.86rem;letter-spacing:.3em}
+.slide .who b{color:var(--ink2);font-weight:500}
+.slider-nav{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:46px}
+.arrow{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold2);transition:.4s;font-size:1.05rem}
+.arrow:hover{background:var(--flame);border-color:var(--flame);color:#fff;transform:scale(1.08)}
+.dots-nav{display:flex;gap:10px}
+.dot{width:26px;height:2px;background:rgba(243,234,217,.22);transition:.45s;padding:0}
+.dot.active{background:linear-gradient(90deg,var(--flame),var(--gold2));width:44px}
+
+/* ---------- reserve CTA ---------- */
+.reserve{position:relative;overflow:hidden;isolation:isolate}
+.reserve .bg{position:absolute;inset:-14% 0;z-index:-2;will-change:transform}
+.reserve .bg img{width:100%;height:100%;object-fit:cover}
+.reserve::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,9,8,.94) 8%,rgba(10,9,8,.72) 52%,rgba(10,9,8,.42)),linear-gradient(0deg,rgba(10,9,8,.9),transparent 45%)}
+.reserve-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,6vw,90px);align-items:center}
+.reserve h2{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.4rem);font-weight:600;letter-spacing:.18em;line-height:1.6}
+.reserve h2 em{font-style:normal;color:var(--flame2)}
+.reserve .lead{color:var(--ink2);margin:24px 0 34px;max-width:480px}
+.reserve .tel{font-family:var(--latin);font-size:clamp(1.9rem,4vw,2.7rem);font-weight:600;letter-spacing:.12em;color:var(--gold2);line-height:1.2}
+.reserve .tel-cap{font-size:.8rem;letter-spacing:.32em;color:var(--muted);margin-top:8px}
+.book-card{background:rgba(16,13,11,.86);backdrop-filter:blur(16px);border:1px solid var(--line);padding:clamp(30px,4vw,46px);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.book-card h3{font-family:var(--serif);letter-spacing:.3em;font-size:1.25rem;font-weight:600;text-align:center}
+.book-card .sub{text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.26em;margin:10px 0 30px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.76rem;letter-spacing:.32em;color:var(--gold);margin-bottom:9px}
+.field input,.field select{width:100%;background:rgba(243,234,217,.05);border:1px solid var(--line2);color:var(--ink);padding:14px 16px;font:inherit;font-size:.95rem;letter-spacing:.08em;transition:border-color .35s,background .35s;border-radius:0;-webkit-appearance:none;appearance:none;color-scheme:dark}
+.field input:focus,.field select:focus{outline:none;border-color:var(--flame);background:rgba(232,106,44,.07)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.book-card .btn{width:100%;justify-content:center;margin-top:8px}
+.book-msg{margin-top:18px;text-align:center;font-size:.88rem;color:var(--gold2);min-height:1.6em;opacity:0;transition:opacity .5s}
+.book-msg.show{opacity:1}
+
+/* ---------- access ---------- */
+.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,84px);align-items:stretch}
+.info-table{width:100%;border-collapse:collapse}
+.info-table th,.info-table td{padding:19px 4px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;font-size:.95rem}
+.info-table th{font-family:var(--serif);letter-spacing:.3em;color:var(--gold2);font-weight:600;width:128px;white-space:nowrap}
+.info-table td{color:var(--ink2)}
+.map-box{position:relative;min-height:420px;overflow:hidden;border:1px solid var(--line2)}
+.map-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.55) sepia(.28) brightness(.72);transition:transform 1.4s var(--ease),filter .8s}
+.map-box:hover img{transform:scale(1.07);filter:grayscale(.25) sepia(.18) brightness(.82)}
+.map-pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);text-align:center;z-index:2}
+.map-pin .pin{width:20px;height:20px;margin:0 auto;background:var(--flame);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 0 0 rgba(232,106,44,.55);animation:pinPulse 2s ease-out infinite}
+@keyframes pinPulse{to{box-shadow:0 0 0 30px rgba(232,106,44,0)}}
+.map-pin .pin-label{margin-top:14px;background:rgba(10,9,8,.85);border:1px solid var(--line);padding:9px 18px;font-family:var(--serif);letter-spacing:.3em;text-indent:.3em;font-size:.9rem;white-space:nowrap}
+
+/* ---------- footer ---------- */
+footer{background:#070605;border-top:1px solid var(--line);position:relative;overflow:hidden}
+footer .wrap{padding-top:76px;padding-bottom:44px}
+.foot-grid{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
+.foot-brand .logo-text{font-size:1.7rem}
+.foot-brand p{color:var(--muted);font-size:.88rem;margin-top:18px;max-width:340px}
+.foot-nav{display:flex;gap:clamp(36px,6vw,84px)}
+.foot-nav h4{font-family:var(--latin);letter-spacing:.46em;font-size:.68rem;color:var(--gold);margin-bottom:20px;font-weight:600}
+.foot-nav ul{list-style:none;display:grid;gap:12px}
+.foot-nav a{color:var(--ink2);font-family:var(--serif);letter-spacing:.2em;font-size:.94rem;transition:color .3s,padding-left .3s}
+.foot-nav a:hover{color:var(--flame2);padding-left:6px}
+.foot-big{font-family:var(--serif);font-size:clamp(4.4rem,14vw,11rem);font-weight:800;letter-spacing:.24em;text-indent:.24em;text-align:center;line-height:1.15;color:transparent;-webkit-text-stroke:1px rgba(201,168,106,.20);user-select:none;margin-top:56px;transition:.8s}
+.foot-big:hover{-webkit-text-stroke-color:rgba(232,106,44,.45)}
+.copyright{border-top:1px solid var(--line2);margin-top:20px;padding-top:28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#6f6350;font-size:.78rem;letter-spacing:.22em}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:100;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(14,11,9,.85);backdrop-filter:blur(10px);color:var(--gold2);display:grid;place-items:center;font-size:1.1rem;opacity:0;transform:translateY(18px);pointer-events:none;transition:.5s var(--ease)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--flame);color:#fff;border-color:var(--flame)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  nav.main a{display:none}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:210px}
+  .room-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .about-grid,.course-panel.active,.reserve-grid,.access-grid{grid-template-columns:1fr}
+  .course-ph{aspect-ratio:16/10}
+  .hero-badge{display:none}
+}
+@media(max-width:640px){
+  :root{--header-h:64px}
+  nav.main .btn{display:none}
+  .burger{display:block}
+  .hero-inner{flex-direction:column;align-items:flex-start;padding-bottom:110px}
+  .hero-vertical{position:absolute;right:20px;top:calc(var(--header-h) + 30px);font-size:.92rem}
+  .hero-vertical .v-line{height:88px}
+  .hero h1{font-size:clamp(2.15rem,10.5vw,2.9rem)}
+  .hero-cta .btn{flex:1;justify-content:center;padding:15px 12px}
+  .stats{gap:10px}.stat .num{font-size:1.85rem}
+  .gallery-grid{grid-auto-rows:168px;gap:10px}
+  .g-item figcaption{opacity:1;transform:none;padding:38px 16px 14px}
+  .field-row{grid-template-columns:1fr}
+  .tabs{width:100%}.tab{flex:1;padding:15px 10px;font-size:.9rem}
+  .info-table th{width:96px}
+  .scroll-hint{display:none}
+  .about-imgs .v-cap{left:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.reveal-l,.reveal-r,.fade-up,.hero h1 .line>span,.loader-brand span{opacity:1!important;transform:none!important;filter:none!important}
+  .clip-reveal{clip-path:none!important}.clip-reveal img{transform:none!important}
+  #loader{display:none}
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- loader -->
+<div id="loader" role="status" aria-label="読み込み中">
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="inner">
+    <div class="flame-mark" aria-hidden="true">
+      <div class="flame-glow"></div>
+      <svg viewBox="0 0 54 72"><defs><linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c94f1e"/><stop offset=".55" stop-color="#e86a2c"/><stop offset="1" stop-color="#ffc46b"/></linearGradient></defs>
+      <path class="f-outer" d="M27 2 C30 16 46 24 46 44 a19 19 0 1 1 -38 0 C8 30 20 22 22 12 c3 6 6 8 8 9 C27 14 26 8 27 2 Z"/>
+      <path class="f-inner" d="M27 30 c4 7 10 10 10 18 a10 10 0 1 1 -20 0 c0-7 6-11 10-18 Z"/></svg>
+    </div>
+    <div class="loader-brand" aria-hidden="true"><span>炭</span><span>火</span><span>燈</span></div>
+    <div class="loader-line"></div>
+    <p class="loader-sub">SUMIBI AKARI — SHINSAIBASHI</p>
+  </div>
+</div>
+
+<header id="header">
+  <a class="logo" href="#top" aria-label="炭火 燈 トップへ">
+    <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 54 72"><path fill="#e86a2c" d="M27 2 C30 16 46 24 46 44 a19 19 0 1 1 -38 0 C8 30 20 22 22 12 c3 6 6 8 8 9 C27 14 26 8 27 2 Z"/><path fill="#ffd9a0" d="M27 30 c4 7 10 10 10 18 a10 10 0 1 1 -20 0 c0-7 6-11 10-18 Z"/></svg></span>
+    <span><span class="logo-text">炭火 <em>燈</em></span><span class="logo-sub">SUMIBI AKARI</span></span>
+  </a>
+  <nav class="main" aria-label="メインナビゲーション">
+    <a href="#about">燈について</a><a href="#kodawari">こだわり</a><a href="#course">コース</a>
+    <a href="#gallery">料理</a><a href="#rooms">個室</a><a href="#access">アクセス</a>
+    <a class="btn small solid" href="#reserve"><span>ご予約</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mlink" href="#about" style="transition-delay:.08s">燈について<small>ABOUT</small></a>
+  <a class="mlink" href="#kodawari" style="transition-delay:.16s">こだわり<small>CRAFT</small></a>
+  <a class="mlink" href="#course" style="transition-delay:.24s">コース<small>COURSE</small></a>
+  <a class="mlink" href="#gallery" style="transition-delay:.32s">料理<small>DISHES</small></a>
+  <a class="mlink" href="#rooms" style="transition-delay:.40s">個室<small>ROOMS</small></a>
+  <a class="mlink" href="#access" style="transition-delay:.48s">アクセス<small>ACCESS</small></a>
+  <a class="btn solid" href="#reserve"><span>ご予約はこちら</span></a>
+</div>
+
+<main id="top">
+<!-- hero -->
+<section class="hero" aria-label="メインビジュアル">
+  <div class="hero-bg" id="heroBg"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2000&auto=format&fit=crop" alt="炭火で焼き上がる厳選和牛"></div>
+  <div class="hero-shade"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="steam s1" aria-hidden="true"></div><div class="steam s2" aria-hidden="true"></div><div class="steam s3" aria-hidden="true"></div>
+  <p class="hero-badge fade-up d4">心斎橋 ・ 完全個室あり</p>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow fade-up d1">Charcoal Grill — Shinsaibashi, Osaka</p>
+      <h1>
+        <span class="line"><span>炭の香りと、</span></span>
+        <span class="line"><span><span class="accent">燈</span>のぬくもりに</span></span>
+        <span class="line"><span>包まれる夜を。</span></span>
+      </h1>
+      <p class="hero-lead fade-up d2">紀州備長炭の遠赤外線で、厳選和牛の旨みを一瞬で閉じ込める。心斎橋の路地に佇む、大人のための炭火焼肉・和食処です。</p>
+      <div class="hero-cta fade-up d3">
+        <a class="btn solid" href="#reserve"><span>席を予約する</span><span aria-hidden="true">→</span></a>
+        <a class="btn" href="#course"><span>コースを見る</span></a>
+      </div>
+    </div>
+    <div class="hero-vertical" aria-hidden="true">
+      <span id="vHero">一期一会、炭火の膳</span>
+      <span class="v-line"></span>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+  <span>紀州備長炭</span><b>◆</b><span>A5ランク厳選和牛</span><b>◆</b><span>完全個室</span><b>◆</b><span>心斎橋駅 徒歩3分</span><b>◆</b><span>記念日・接待・会食に</span><b>◆</b><span>ソムリエ厳選ワイン</span><b>◆</b>
+</div></div>
+
+<!-- about -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-imgs">
+        <p class="v-text v-cap reveal">灯りに集う、食の悦び</p>
+        <div class="main-img clip-reveal"><img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=1400&auto=format&fit=crop" alt="炎を上げて焼き上げる和牛ステーキ" loading="lazy"></div>
+        <div class="sub-img clip-reveal" style="--rd:.25s"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1000&auto=format&fit=crop" alt="落ち着いた木の温もりのある店内" loading="lazy"></div>
+      </div>
+      <div class="about-copy">
+        <p class="sec-label reveal">About — 燈について</p>
+        <h2 class="sec-title reveal" style="--rd:.1s">路地の奥に灯る、<br><em>炭火</em>の隠れ家。</h2>
+        <div style="height:30px"></div>
+        <p class="reveal" style="--rd:.18s">心斎橋の喧騒を離れ、石畳の路地を進んだ先。行灯の明かりに導かれて扉を開けると、備長炭のはぜる音と、肉の焼ける芳しい香りが迎えてくれます。</p>
+        <p class="reveal" style="--rd:.26s"><strong>「燈」</strong>が大切にするのは、素材と火、そして人との距離感。焼き手が一枚ごとに火加減を見極め、最も美味しい瞬間を卓へお届けします。和食の技を活かした前菜や土鍋ご飯とともに、五感で味わう夜をお過ごしください。</p>
+        <div class="stats">
+          <div class="stat reveal" style="--rd:.1s"><div class="num"><span data-count="1200">0</span><small>℃</small></div><p class="cap">備長炭の最高温度</p></div>
+          <div class="stat reveal" style="--rd:.22s"><div class="num">A<small>5</small></div><p class="cap">厳選和牛ランク</p></div>
+          <div class="stat reveal" style="--rd:.34s"><div class="num"><span data-count="6">0</span><small>室</small></div><p class="cap">完全個室・半個室</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- kodawari -->
+<section class="kodawari" id="kodawari">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-label reveal">Craft — こだわり</p>
+      <h2 class="sec-title reveal" style="--rd:.1s">火と素材に、<em>妥協なし</em>。</h2></div>
+      <p class="sec-note reveal" style="--rd:.2s">横にスクロールしてご覧ください。炭・肉・技・器——四つのこだわりが、ひと皿の感動を生みます。</p>
+    </div>
+  </div>
+  <div class="hscroll" id="hscroll">
+    <article class="k-card reveal">
+      <div class="ph"><span class="k-num">01<small>CHARCOAL</small></span><p class="v-text k-v">紀州備長炭</p>
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="炭火でじっくり焼き上げる肉" loading="lazy"></div>
+      <div class="k-body"><h3>紀州<em>備長炭</em></h3><p>最高1,200℃の遠赤外線で表面を一気に焼き固め、肉汁と旨みを閉じ込める。煙の少ない上質な炭だけを、毎日火入れから丁寧に仕立てます。</p></div>
+    </article>
+    <article class="k-card reveal" style="--rd:.12s">
+      <div class="ph"><span class="k-num">02<small>WAGYU</small></span><p class="v-text k-v">厳選和牛</p>
+      <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=1200&auto=format&fit=crop" alt="美しい霜降りの和牛" loading="lazy"></div>
+      <div class="k-body"><h3>A5ランク<em>厳選和牛</em></h3><p>全国の産地からその日最良の一頭を目利き。部位ごとに切り方・厚み・塩加減を変え、脂の甘みと赤身の力強さを最大限に引き出します。</p></div>
+    </article>
+    <article class="k-card reveal" style="--rd:.24s">
+      <div class="ph"><span class="k-num">03<small>TECHNIQUE</small></span><p class="v-text k-v">焼きの技</p>
+      <img src="https://images.unsplash.com/photo-1558030137-a56c1bade427?q=80&w=1200&auto=format&fit=crop" alt="焼き手による繊細な火入れ" loading="lazy"></div>
+      <div class="k-body"><h3>焼き手の<em>一瞬</em></h3><p>肉が最も輝く数秒を見逃さない。経験豊富な焼き手が卓ごとに火加減を調整し、焼きたてを最高の状態でお渡しします。</p></div>
+    </article>
+    <article class="k-card reveal" style="--rd:.36s">
+      <div class="ph"><span class="k-num">04<small>PAIRING</small></span><p class="v-text k-v">酒と器</p>
+      <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1200&auto=format&fit=crop" alt="厳選された酒とグラス" loading="lazy"></div>
+      <div class="k-body"><h3>酒と器の<em>余韻</em></h3><p>ソムリエ厳選のワインと、全国の蔵から集めた日本酒。作家ものの器に盛り付け、目にも舌にも残る余韻を演出します。</p></div>
+    </article>
+    <article class="k-card reveal" style="--rd:.48s">
+      <div class="ph"><span class="k-num">05<small>SEASON</small></span><p class="v-text k-v">四季の膳</p>
+      <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1200&auto=format&fit=crop" alt="季節の和食の盛り付け" loading="lazy"></div>
+      <div class="k-body"><h3>四季を映す<em>和の膳</em></h3><p>焼肉にとどまらず、旬の魚介や野菜を用いた和食の一品も。季節ごとに献立を改め、訪れるたびに新しい発見をお届けします。</p></div>
+    </article>
+  </div>
+  <div class="hint-row"><span>DRAG / SCROLL</span><div class="bar"><i id="hProgress"></i></div><span>01 — 05</span></div>
+</section>
+
+<!-- quote band -->
+<section class="quote-band" aria-label="店主の言葉">
+  <div class="bg" data-parallax="0.14"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2000&auto=format&fit=crop" alt="" loading="lazy"></div>
+  <p class="v-big reveal">火を囲めば、<br>人は<em>近づく</em>。</p>
+  <p class="reveal" style="--rd:.2s">— 店主 ・ 焼き手</p>
+</section>
+
+<!-- course -->
+<section class="course" id="course">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-label reveal">Course — コース</p>
+      <h2 class="sec-title reveal" style="--rd:.1s">今宵の<em>献立</em>を選ぶ</h2></div>
+      <p class="sec-note reveal" style="--rd:.2s">価格はお一人様・税込。アレルギーや苦手な食材はご予約時にお知らせください。内容は仕入れにより変わります。</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="コース選択">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="0">燈コース</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="1">極みコース</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="2">記念日コース</button>
+    </div>
+
+    <div class="course-panel active" role="tabpanel">
+      <div class="course-ph"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=1200&auto=format&fit=crop" alt="燈コースの和牛ステーキ" loading="lazy">
+        <div class="price-tag"><p class="p">¥12,000</p><p class="c">お一人様 ／ 全9品</p></div></div>
+      <div class="course-info">
+        <h3>燈コース<br><span style="font-size:.62em;color:var(--gold);letter-spacing:.34em">AKARI COURSE</span></h3>
+        <p class="desc">当店の真髄を凝縮した定番コース。厳選部位の食べ比べから土鍋ご飯まで、炭火の魅力を余すことなく。</p>
+        <ul class="menu-list">
+          <li style="--i:0"><span class="dish">先付</span><span class="dots"></span><span class="note">季節の小鉢 三種</span></li>
+          <li style="--i:1"><span class="dish">和牛ユッケ</span><span class="dots"></span><span class="note">蘭王卵と特製ダレ</span></li>
+          <li style="--i:2"><span class="dish">厚切りタン</span><span class="dots"></span><span class="note">備長炭焼き・檸檬塩</span></li>
+          <li style="--i:3"><span class="dish">厳選三種盛り</span><span class="dots"></span><span class="note">ヒレ／サーロイン／赤身</span></li>
+          <li style="--i:4"><span class="dish">季節野菜の炭焼き</span><span class="dots"></span><span class="note">藻塩と山葵</span></li>
+          <li style="--i:5"><span class="dish">土鍋ご飯</span><span class="dots"></span><span class="note">和牛しぐれと香の物</span></li>
+          <li style="--i:6"><span class="dish">甘味</span><span class="dots"></span><span class="note">自家製ほうじ茶プリン</span></li>
+        </ul>
+        <a class="btn solid" href="#reserve"><span>このコースで予約</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="course-panel" role="tabpanel">
+      <div class="course-ph"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1200&auto=format&fit=crop" alt="極みコースの特選ステーキ" loading="lazy">
+        <div class="price-tag"><p class="p">¥18,000</p><p class="c">お一人様 ／ 全11品</p></div></div>
+      <div class="course-info">
+        <h3>極みコース<br><span style="font-size:.62em;color:var(--gold);letter-spacing:.34em">KIWAMI COURSE</span></h3>
+        <p class="desc">シャトーブリアンを中心に、希少部位と旬の贅を尽くす最上級。接待や特別な会食にふさわしい一席を。</p>
+        <ul class="menu-list">
+          <li style="--i:0"><span class="dish">先付</span><span class="dots"></span><span class="note">雲丹と和牛の手巻き</span></li>
+          <li style="--i:1"><span class="dish">キャビアユッケ</span><span class="dots"></span><span class="note">金箔を添えて</span></li>
+          <li style="--i:2"><span class="dish">特上タン・ハラミ</span><span class="dots"></span><span class="note">食べ比べ</span></li>
+          <li style="--i:3"><span class="dish">シャトーブリアン</span><span class="dots"></span><span class="note">炭火焼き・トリュフ塩</span></li>
+          <li style="--i:4"><span class="dish">すき焼き小鍋</span><span class="dots"></span><span class="note">サーロインと春菊</span></li>
+          <li style="--i:5"><span class="dish">冷麺 または 土鍋ご飯</span><span class="dots"></span><span class="note">お好みで</span></li>
+          <li style="--i:6"><span class="dish">甘味</span><span class="dots"></span><span class="note">季節の果物と抹茶アイス</span></li>
+        </ul>
+        <a class="btn solid" href="#reserve"><span>このコースで予約</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="course-panel" role="tabpanel">
+      <div class="course-ph"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" alt="記念日コースの美しい一皿" loading="lazy">
+        <div class="price-tag"><p class="p">¥15,000</p><p class="c">お一人様 ／ 全10品・乾杯酒付</p></div></div>
+      <div class="course-info">
+        <h3>記念日コース<br><span style="font-size:.62em;color:var(--gold);letter-spacing:.34em">ANNIVERSARY</span></h3>
+        <p class="desc">乾杯のシャンパン、メッセージプレート、花束のご手配まで。大切な人との節目を、灯りの下で祝うために。</p>
+        <ul class="menu-list">
+          <li style="--i:0"><span class="dish">乾杯酒</span><span class="dots"></span><span class="note">シャンパン または ノンアルコール</span></li>
+          <li style="--i:1"><span class="dish">前菜盛り合わせ</span><span class="dots"></span><span class="note">季節の五種</span></li>
+          <li style="--i:2"><span class="dish">厚切りタン・厳選赤身</span><span class="dots"></span><span class="note">炭火焼き</span></li>
+          <li style="--i:3"><span class="dish">ヒレステーキ</span><span class="dots"></span><span class="note">焼き手が卓前で仕上げ</span></li>
+          <li style="--i:4"><span class="dish">土鍋ご飯</span><span class="dots"></span><span class="note">いくらと和牛</span></li>
+          <li style="--i:5"><span class="dish">記念日プレート</span><span class="dots"></span><span class="note">メッセージ入りデザート</span></li>
+          <li style="--i:6"><span class="dish">食後のお茶</span><span class="dots"></span><span class="note">玉露 または 珈琲</span></li>
+        </ul>
+        <a class="btn solid" href="#reserve"><span>このコースで予約</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- gallery -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-label reveal">Dishes — 料理</p>
+      <h2 class="sec-title reveal" style="--rd:.1s">皿の上の<em>景色</em></h2></div>
+      <p class="sec-note reveal" style="--rd:.2s">一枚ごとに表情を変える肉の断面、立ち上る香り。写真に触れて、今宵の一皿を想像してみてください。</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="g-item tall clip-reveal"><img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=1100&auto=format&fit=crop" alt="炎で焼く和牛" loading="lazy"><figcaption><p class="t">炭火焼き ヒレ</p><p class="s">CHARCOAL FILLET</p></figcaption></figure>
+      <figure class="g-item clip-reveal" style="--rd:.1s"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=1100&auto=format&fit=crop" alt="厳選した生肉" loading="lazy"><figcaption><p class="t">厳選和牛 盛り合わせ</p><p class="s">SELECTED WAGYU</p></figcaption></figure>
+      <figure class="g-item clip-reveal" style="--rd:.2s"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=1100&auto=format&fit=crop" alt="季節の和食" loading="lazy"><figcaption><p class="t">季節の先付</p><p class="s">SEASONAL APPETIZER</p></figcaption></figure>
+      <figure class="g-item wide clip-reveal" style="--rd:.15s"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1400&auto=format&fit=crop" alt="じっくり焼き上げた肉" loading="lazy"><figcaption><p class="t">骨付きカルビ 炭火焼き</p><p class="s">BONE-IN SHORT RIB</p></figcaption></figure>
+      <figure class="g-item clip-reveal"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=1100&auto=format&fit=crop" alt="旬の魚料理" loading="lazy"><figcaption><p class="t">旬魚の炭焼き</p><p class="s">GRILLED SEASONAL FISH</p></figcaption></figure>
+      <figure class="g-item clip-reveal" style="--rd:.12s"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1100&auto=format&fit=crop" alt="土鍋ご飯" loading="lazy"><figcaption><p class="t">土鍋ご飯</p><p class="s">CLAY-POT RICE</p></figcaption></figure>
+      <figure class="g-item clip-reveal" style="--rd:.24s"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1100&auto=format&fit=crop" alt="ペアリングの酒" loading="lazy"><figcaption><p class="t">ペアリング</p><p class="s">WINE &amp; SAKE</p></figcaption></figure>
+      <figure class="g-item wide clip-reveal" style="--rd:.3s"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1400&auto=format&fit=crop" alt="自家製デザート" loading="lazy"><figcaption><p class="t">甘味 — ほうじ茶プリン</p><p class="s">DESSERT</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- rooms -->
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-label reveal">Rooms — 個室・店内</p>
+      <h2 class="sec-title reveal" style="--rd:.1s">灯りに包まれる<em>席</em></h2></div>
+      <p class="sec-note reveal" style="--rd:.2s">接待、記念日、ご家族の集い。用途に合わせて三つの空間をご用意しております。</p>
+    </div>
+    <div class="room-grid">
+      <article class="room reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="完全個室の内観" loading="lazy"><span class="cap-badge">2〜6名様</span></div>
+        <div class="body"><h3>完全個室「燈」<small>PRIVATE ROOM AKARI</small></h3>
+        <p>掘りごたつ式の落ち着いた個室。周囲を気にせず、大切な会話と料理に集中いただけます。</p>
+        <ul><li>接待・顔合わせ・記念日に</li><li>専任スタッフが給仕</li><li>個室料 無料（コース注文時）</li></ul></div>
+      </article>
+      <article class="room reveal" style="--rd:.15s">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop" alt="カウンター席の内観" loading="lazy"><span class="cap-badge">8席</span></div>
+        <div class="body"><h3>炭火カウンター<small>CHARCOAL COUNTER</small></h3>
+        <p>焼き手の手さばきと炭の音を間近に。ライブ感あふれる特等席で、焼きたてをそのまま。</p>
+        <ul><li>お一人様・デートに</li><li>焼き手おすすめの部位を提案</li><li>ペアリングコース対応</li></ul></div>
+      </article>
+      <article class="room reveal" style="--rd:.3s">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop" alt="テーブル席の内観" loading="lazy"><span class="cap-badge">最大20名様</span></div>
+        <div class="body"><h3>テーブル・貸切<small>TABLE / CHARTER</small></h3>
+        <p>ご家族やグループでのお集まりに。人数に応じてレイアウトを調整し、貸切も承ります。</p>
+        <ul><li>歓送迎会・同窓会に</li><li>貸切は15名様から相談可</li><li>お子様連れ歓迎</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- voices -->
+<section class="voices" id="voices">
+  <div class="wrap">
+    <div class="sec-head" style="justify-content:center;text-align:center">
+      <div><p class="sec-label reveal" style="justify-content:center">Voices — お客様の声</p>
+      <h2 class="sec-title reveal" style="--rd:.1s">灯りの下で生まれた<em>言葉</em></h2></div>
+    </div>
+    <div class="slider reveal" id="slider">
+      <div class="slides">
+        <div class="slide active"><p class="stars">★★★★★</p>
+          <blockquote>「接待で利用しました。個室の静けさと、焼き手の所作の美しさに<br>先方も<em>感嘆</em>。商談も自然と和やかに進みました。」</blockquote>
+          <p class="who"><b>40代・会社経営</b> ／ 完全個室・極みコース</p></div>
+        <div class="slide"><p class="stars">★★★★★</p>
+          <blockquote>「結婚記念日に。メッセージプレートと花束の演出、<br>そして<em>シャトーブリアン</em>のとろける食感。一生忘れられない夜に。」</blockquote>
+          <p class="who"><b>30代・ご夫婦</b> ／ 記念日コース</p></div>
+        <div class="slide"><p class="stars">★★★★★</p>
+          <blockquote>「カウンターで炭の音を聞きながら味わう厚切りタンが絶品。<br>心斎橋で<em>一番通いたい</em>焼肉店になりました。」</blockquote>
+          <p class="who"><b>50代・グルメブロガー</b> ／ 炭火カウンター</p></div>
+        <div class="slide"><p class="stars">★★★★★</p>
+          <blockquote>「家族の誕生日会で貸切に。子供にも優しく、<br>土鍋ご飯まで<em>全員が大満足</em>。また来年もお願いしたいです。」</blockquote>
+          <p class="who"><b>30代・ご家族</b> ／ テーブル貸切</p></div>
+      </div>
+      <div class="slider-nav">
+        <button class="arrow" id="prevBtn" aria-label="前のお客様の声">←</button>
+        <div class="dots-nav" id="dotsNav"></div>
+        <button class="arrow" id="nextBtn" aria-label="次のお客様の声">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- reserve -->
+<section class="reserve" id="reserve">
+  <div class="bg" data-parallax="0.12"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2000&auto=format&fit=crop" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="reserve-grid">
+      <div>
+        <p class="sec-label reveal">Reservation — ご予約</p>
+        <h2 class="reveal" style="--rd:.1s">今宵の席を、<br><em>灯り</em>の下に。</h2>
+        <p class="lead reveal" style="--rd:.2s">週末や記念日シーズンは早めに満席となります。お電話、またはこちらのフォームからお気軽にご予約ください。</p>
+        <p class="tel reveal" style="--rd:.3s"><a href="tel:0600000000">06-0000-0000</a></p>
+        <p class="tel-cap reveal" style="--rd:.35s">受付 15:00 — 22:00（定休日：火曜）</p>
+      </div>
+      <form class="book-card reveal-r" id="bookForm" novalidate>
+        <h3>WEB予約</h3><p class="sub">ONLINE RESERVATION</p>
+        <div class="field-row">
+          <div class="field"><label for="bDate">ご来店日</label><input type="date" id="bDate" required></div>
+          <div class="field"><label for="bTime">お時間</label>
+            <select id="bTime"><option>17:00</option><option>17:30</option><option selected>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="bGuests">人数</label>
+            <select id="bGuests"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option><option>5名</option><option>6名</option><option>7名以上</option></select></div>
+          <div class="field"><label for="bCourse">コース</label>
+            <select id="bCourse"><option>燈コース ¥12,000</option><option>極みコース ¥18,000</option><option>記念日コース ¥15,000</option><option>席のみ予約</option></select></div>
+        </div>
+        <div class="field"><label for="bName">お名前</label><input type="text" id="bName" placeholder="例）山田 太郎" autocomplete="name"></div>
+        <button class="btn solid" type="submit"><span>予約を申し込む</span><span aria-hidden="true">→</span></button>
+        <p class="book-msg" id="bookMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- access -->
+<section id="access">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-label reveal">Access — アクセス</p>
+      <h2 class="sec-title reveal" style="--rd:.1s">心斎橋の路地に、<em>灯り</em>ひとつ</h2></div>
+    </div>
+    <div class="access-grid">
+      <div class="reveal-l">
+        <table class="info-table">
+          <tr><th>店名</th><td>炭火 燈（すみび あかり）</td></tr>
+          <tr><th>住所</th><td>〒542-0085<br>大阪府大阪市中央区心斎橋筋 0-0-0<br>燈ビル 1F</td></tr>
+          <tr><th>交通</th><td>Osaka Metro 御堂筋線「心斎橋駅」<br>5番出口より徒歩3分</td></tr>
+          <tr><th>営業時間</th><td>17:00 — 23:00（L.O. 22:00）<br>土・日・祝 16:00 — 23:00</td></tr>
+          <tr><th>定休日</th><td>火曜日（祝日の場合は翌日）</td></tr>
+          <tr><th>席数</th><td>全32席（個室6室・カウンター8席）</td></tr>
+          <tr><th>お支払い</th><td>現金／各種クレジットカード／QR決済</td></tr>
+        </table>
+      </div>
+      <div class="map-box clip-reveal">
+        <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=1400&auto=format&fit=crop" alt="夜の心斎橋の街並み" loading="lazy">
+        <div class="map-pin"><div class="pin"></div><p class="pin-label">炭火 燈</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo-text">炭火 <em style="font-style:normal;color:var(--gold2)">燈</em></span>
+        <p>紀州備長炭と厳選和牛、心斎橋の炭火焼肉・和食処。灯りに包まれる、特別な夜をお届けします。</p>
+      </div>
+      <div class="foot-nav">
+        <div><h4>MENU</h4><ul>
+          <li><a href="#about">燈について</a></li><li><a href="#kodawari">こだわり</a></li>
+          <li><a href="#course">コース</a></li><li><a href="#gallery">料理</a></li></ul></div>
+        <div><h4>GUIDE</h4><ul>
+          <li><a href="#rooms">個室・店内</a></li><li><a href="#voices">お客様の声</a></li>
+          <li><a href="#access">アクセス</a></li><li><a href="#reserve">ご予約</a></li></ul></div>
+      </div>
+    </div>
+    <p class="foot-big" aria-hidden="true">炭火燈</p>
+    <div class="copyright">
+      <span>© 2026 SUMIBI AKARI. ALL RIGHTS RESERVED.</span>
+      <span>SHINSAIBASHI, OSAKA</span>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="ページ上部へ戻る">↑</button>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* hero vertical chars stagger */
+var vHero = document.getElementById("vHero");
+if(vHero){
+  var txt = vHero.textContent; vHero.textContent = "";
+  txt.split("").forEach(function(ch,i){
+    var s=document.createElement("span"); s.className="v-ch"; s.textContent=ch;
+    s.style.animationDelay=(1.15+i*0.11)+"s"; vHero.appendChild(s);
+  });
+}
+/* marquee duplicate for seamless loop */
+var track=document.getElementById("marqueeTrack");
+if(track){ track.innerHTML += track.innerHTML; }
+
+/* loader */
+document.documentElement.classList.add("loading");
+function finishLoad(){
+  var loader=document.getElementById("loader");
+  document.documentElement.classList.remove("loading");
+  document.body.classList.add("loaded");
+  if(loader){
+    loader.classList.add("done");
+    setTimeout(function(){ loader.remove(); },1400);
+  }
+}
+if(reduced){ finishLoad(); }
+else{
+  var minWait=new Promise(function(r){setTimeout(r,1900);});
+  var pageLoad=new Promise(function(r){
+    if(document.readyState==="complete") r();
+    else window.addEventListener("load",r,{once:true});
+    setTimeout(r,3500);
+  });
+  Promise.all([minWait,pageLoad]).then(finishLoad);
+}
+
+/* header / progress / to-top */
+var header=document.getElementById("header"),
+    progress=document.getElementById("progress"),
+    toTop=document.getElementById("toTop"),
+    heroBg=document.getElementById("heroBg"),
+    parallaxEls=[].slice.call(document.querySelectorAll("[data-parallax]")),
+    ticking=false;
+function onScroll(){
+  var y=window.scrollY, h=document.documentElement.scrollHeight-innerHeight;
+  header.classList.toggle("scrolled",y>40);
+  progress.style.width=(h>0?(y/h*100):0)+"%";
+  toTop.classList.toggle("show",y>700);
+  if(!reduced){
+    if(heroBg && y<innerHeight*1.2){
+      heroBg.style.transform="translateY("+(y*0.32)+"px)";
+    }
+    parallaxEls.forEach(function(el){
+      var r=el.parentElement.getBoundingClientRect();
+      if(r.bottom>0 && r.top<innerHeight){
+        var offset=(r.top+r.height/2-innerHeight/2)*parseFloat(el.dataset.parallax);
+        el.style.transform="translateY("+offset+"px)";
+      }
+    });
+  }
+  ticking=false;
+}
+window.addEventListener("scroll",function(){
+  if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+},{passive:true});
+onScroll();
+toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});});
+
+/* mobile menu */
+var burger=document.getElementById("burger");
+burger.addEventListener("click",function(){
+  var open=document.body.classList.toggle("menu-open");
+  burger.setAttribute("aria-expanded",open);
+  burger.setAttribute("aria-label",open?"メニューを閉じる":"メニューを開く");
+  document.body.style.overflow=open?"hidden":"";
+});
+document.querySelectorAll(".mobile-menu a").forEach(function(a){
+  a.addEventListener("click",function(){
+    document.body.classList.remove("menu-open");
+    document.body.style.overflow="";
+    burger.setAttribute("aria-expanded","false");
+  });
+});
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+},{threshold:0.14,rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".reveal,.reveal-l,.reveal-r,.clip-reveal").forEach(function(el){io.observe(el);});
+
+/* counters */
+var cio=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var el=e.target,target=+el.dataset.count,start=null;
+    cio.unobserve(el);
+    if(reduced){ el.textContent=target.toLocaleString(); return; }
+    function step(t){
+      if(!start)start=t;
+      var p=Math.min((t-start)/1600,1), ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*ease).toLocaleString();
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+},{threshold:0.6});
+document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
+
+/* horizontal scroll: drag + progress */
+var hs=document.getElementById("hscroll"), hProg=document.getElementById("hProgress");
+if(hs){
+  var updateH=function(){
+    var max=hs.scrollWidth-hs.clientWidth;
+    var ratio=max>0?hs.scrollLeft/max:0;
+    hProg.style.width=(18+ratio*82)+"%";
+  };
+  hs.addEventListener("scroll",updateH,{passive:true}); updateH();
+  var isDown=false,startX=0,startL=0;
+  hs.addEventListener("pointerdown",function(e){
+    isDown=true;startX=e.clientX;startL=hs.scrollLeft;hs.classList.add("dragging");
+  });
+  window.addEventListener("pointermove",function(e){
+    if(!isDown)return; hs.scrollLeft=startL-(e.clientX-startX);
+  });
+  window.addEventListener("pointerup",function(){isDown=false;hs.classList.remove("dragging");});
+}
+
+/* course tabs */
+var tabs=[].slice.call(document.querySelectorAll(".tab")),
+    panels=[].slice.call(document.querySelectorAll(".course-panel"));
+tabs.forEach(function(tab){
+  tab.addEventListener("click",function(){
+    tabs.forEach(function(t){t.classList.remove("active");t.setAttribute("aria-selected","false");});
+    panels.forEach(function(p){p.classList.remove("active");});
+    tab.classList.add("active"); tab.setAttribute("aria-selected","true");
+    var panel=panels[+tab.dataset.tab];
+    void panel.offsetWidth;
+    panel.classList.add("active");
+  });
+});
+
+/* voices slider (autoplay) */
+var slides=[].slice.call(document.querySelectorAll(".slide")),
+    dotsNav=document.getElementById("dotsNav"), cur=0, timer=null;
+slides.forEach(function(_,i){
+  var d=document.createElement("button");
+  d.className="dot"+(i===0?" active":"");
+  d.setAttribute("aria-label","お客様の声 "+(i+1)+" を表示");
+  d.addEventListener("click",function(){go(i);restart();});
+  dotsNav.appendChild(d);
+});
+var dots=[].slice.call(dotsNav.children);
+function go(i){
+  slides[cur].classList.remove("active"); dots[cur].classList.remove("active");
+  cur=(i+slides.length)%slides.length;
+  slides[cur].classList.add("active"); dots[cur].classList.add("active");
+}
+function restart(){
+  clearInterval(timer);
+  if(!reduced) timer=setInterval(function(){go(cur+1);},5200);
+}
+document.getElementById("nextBtn").addEventListener("click",function(){go(cur+1);restart();});
+document.getElementById("prevBtn").addEventListener("click",function(){go(cur-1);restart();});
+var slider=document.getElementById("slider");
+slider.addEventListener("mouseenter",function(){clearInterval(timer);});
+slider.addEventListener("mouseleave",restart);
+var touchX=null;
+slider.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
+slider.addEventListener("touchend",function(e){
+  if(touchX===null)return;
+  var dx=e.changedTouches[0].clientX-touchX;
+  if(Math.abs(dx)>44){ go(cur+(dx<0?1:-1)); restart(); }
+  touchX=null;
+},{passive:true});
+restart();
+
+/* booking form (demo) */
+var form=document.getElementById("bookForm"), msg=document.getElementById("bookMsg"),
+    dateInput=document.getElementById("bDate");
+if(dateInput){
+  var today=new Date(); today.setDate(today.getDate()+1);
+  dateInput.min=today.toISOString().split("T")[0];
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("bName").value.trim(),
+      date=dateInput.value,
+      time=document.getElementById("bTime").value,
+      guests=document.getElementById("bGuests").value,
+      course=document.getElementById("bCourse").value;
+  msg.classList.remove("show");
+  setTimeout(function(){
+    if(!date || !name){
+      msg.textContent="ご来店日とお名前をご入力ください。";
+    }else{
+      var d=new Date(date+"T00:00:00");
+      var label=d.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"});
+      msg.textContent=name+" 様、"+label+" "+time+"・"+guests+"・"+course+" で承りました。確認のため店舗よりご連絡いたします。";
+      form.reset();
+      document.getElementById("bTime").value="18:00";
+    }
+    msg.classList.add("show");
+  },260);
+});
+
+/* ember particles */
+var canvas=document.getElementById("embers");
+if(canvas && !reduced){
+  var ctx=canvas.getContext("2d"), W,H,parts=[],running=true;
+  function resize(){
+    W=canvas.width=canvas.offsetWidth; H=canvas.height=canvas.offsetHeight;
+  }
+  resize(); window.addEventListener("resize",resize);
+  var COUNT=Math.min(90,Math.max(36,Math.floor(innerWidth/16)));
+  function spawn(init){
+    return{
+      x:Math.random()*W,
+      y:init?Math.random()*H:H+10,
+      r:Math.random()*2.2+0.6,
+      vy:-(Math.random()*0.85+0.35),
+      vx:(Math.random()-0.5)*0.45,
+      sway:Math.random()*Math.PI*2,
+      swaySpeed:Math.random()*0.02+0.006,
+      life:0, maxLife:Math.random()*260+200,
+      hue:18+Math.random()*26
+    };
+  }
+  for(var i=0;i<COUNT;i++)parts.push(spawn(true));
+  function draw(){
+    if(running){
+      ctx.clearRect(0,0,W,H);
+      parts.forEach(function(p,idx){
+        p.life++; p.sway+=p.swaySpeed;
+        p.y+=p.vy; p.x+=p.vx+Math.sin(p.sway)*0.55;
+        var fade=Math.min(p.life/40,1)*Math.max(0,1-p.life/p.maxLife);
+        var flick=0.72+Math.sin(p.life*0.24+p.sway*3)*0.28;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="hsla("+p.hue+",96%,62%,"+(fade*flick*0.9)+")";
+        ctx.shadowColor="rgba(255,122,47,.9)"; ctx.shadowBlur=12;
+        ctx.fill(); ctx.shadowBlur=0;
+        if(p.y<-14||p.life>p.maxLife)parts[idx]=spawn(false);
+      });
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  new IntersectionObserver(function(en){running=en[0].isIntersecting;})
+    .observe(canvas.parentElement);
+}
+})();
+</script>
+<script>/* imgFallback */document.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&!t.dataset.fb){t.dataset.fb=1;t.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop';}},true);</script>
+</body>
+</html>

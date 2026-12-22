@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>湯宿 そら｜有馬温泉の温泉旅館</title>
+<meta name="description" content="有馬温泉に佇む全12室の温泉旅館「湯宿 そら」。金泉・銀泉、季節の懐石、静寂に包まれる和モダンの客室で、心ほどけるひとときを。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kinari:#f7f2e7; --kinari2:#efe7d6; --paper:#fbf8f1;
+  --ai:#1b2f4a; --ai2:#122238; --ai-light:#2e4a6b;
+  --shu:#bc3a2a; --shu2:#9e2f22;
+  --ink:#2a2620; --muted:#6f675b; --gold:#b08d57; --line:rgba(27,47,74,.16);
+  --serif:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  --en:"Cormorant Garamond",serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--kinari);line-height:1.9;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--shu);color:#fff}
+
+/* washi texture */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:
+    radial-gradient(ellipse at 20% 10%,rgba(176,141,87,.08),transparent 55%),
+    radial-gradient(ellipse at 85% 90%,rgba(27,47,74,.06),transparent 50%),
+    repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(120,100,70,.018) 3px,rgba(120,100,70,.018) 4px),
+    repeating-linear-gradient(90deg,transparent,transparent 5px,rgba(120,100,70,.015) 5px,rgba(120,100,70,.015) 6px)}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- Loader ---------- */
+#loader{position:fixed;inset:0;z-index:1000;background:var(--ai2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .9s var(--ease),visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .ring{width:150px;height:150px;position:relative}
+#loader svg{width:100%;height:100%;transform:rotate(-90deg)}
+#loader circle{fill:none;stroke-linecap:round}
+#loader .track{stroke:rgba(247,242,231,.14);stroke-width:1.5}
+#loader .draw{stroke:var(--shu);stroke-width:2.5;stroke-dasharray:440;stroke-dashoffset:440;animation:draw 1.5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:28}}
+#loader .sora{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:44px;color:var(--kinari);letter-spacing:.15em;opacity:0;transform:translateY(12px);animation:rise 1s var(--ease) .45s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#loader p{color:rgba(247,242,231,.65);font-family:var(--serif);letter-spacing:.55em;text-indent:.55em;font-size:12px;opacity:0;animation:rise 1s var(--ease) .8s forwards}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px);transition:all .5s var(--ease);color:#fff}
+header.scrolled{background:rgba(247,242,231,.92);backdrop-filter:blur(14px);color:var(--ai);padding-top:13px;padding-bottom:13px;box-shadow:0 1px 0 var(--line),0 12px 40px rgba(18,34,56,.08)}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:46px;height:46px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:20px;position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;inset:4px;border:1px solid var(--shu);border-radius:50%;border-top-color:transparent;transform:rotate(40deg)}
+.logo b{font-family:var(--serif);font-size:21px;letter-spacing:.28em;font-weight:700;display:block;line-height:1.2}
+.logo small{font-size:9px;letter-spacing:.42em;opacity:.75;font-family:var(--en);text-transform:uppercase}
+nav.desk{display:flex;gap:clamp(18px,2.6vw,38px);align-items:center;font-size:13px;letter-spacing:.18em}
+nav.desk a{position:relative;padding:6px 0}
+nav.desk a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--shu);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav.desk a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--shu);color:#fff;padding:13px 30px;border-radius:999px;font-size:13px;letter-spacing:.22em;font-weight:700;transition:all .4s var(--ease);border:1px solid var(--shu);cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:var(--shu2);transform:translateY(-2px);box-shadow:0 14px 30px rgba(188,58,42,.35)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none}
+.btn.ai{background:var(--ai);border-color:var(--ai)}
+.btn.ai:hover{background:var(--ai2);box-shadow:0 14px 30px rgba(27,47,74,.3)}
+header .btn{padding:11px 26px}
+#burger{display:none;width:46px;height:46px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;position:relative;z-index:320}
+#burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto;transition:.4s var(--ease)}
+#burger.open span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+#mobileMenu{position:fixed;inset:0;z-index:310;background:var(--ai2);color:var(--kinari);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;clip-path:circle(0% at calc(100% - 48px) 44px);transition:clip-path .8s var(--ease);visibility:hidden}
+#mobileMenu.open{clip-path:circle(150% at calc(100% - 48px) 44px);visibility:visible}
+#mobileMenu a{font-family:var(--serif);font-size:26px;letter-spacing:.3em;padding:10px;opacity:0;transform:translateY(16px);transition:.6s var(--ease)}
+#mobileMenu.open a{opacity:1;transform:none}
+#mobileMenu a:hover{color:#e8a598}
+
+/* side vertical text */
+.side-text{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:150;writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.5em;font-size:11px;color:rgba(27,47,74,.55);display:flex;align-items:center;gap:16px;pointer-events:none;mix-blend-mode:multiply}
+.side-text::after{content:"";width:1px;height:90px;background:linear-gradient(var(--shu),transparent)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ai2)}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+.slide.active img{animation:kenburns 8s ease forwards}
+@keyframes kenburns{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1.02) translate(0,0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,34,56,.45),transparent 34%,transparent 52%,rgba(18,34,56,.78)),linear-gradient(90deg,rgba(18,34,56,.55),transparent 60%)}
+.enso{position:absolute;right:-130px;top:8%;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.28);z-index:2;animation:spin 70s linear infinite}
+.enso::before{content:"";position:absolute;inset:26px;border-radius:50%;border:1px dashed rgba(255,255,255,.22)}
+.enso::after{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;background:var(--shu);border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:1280px;margin:0 auto;padding:140px clamp(20px,5vw,64px) 118px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero-copy{max-width:640px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.45em;text-transform:uppercase;font-family:var(--en);margin-bottom:22px}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--shu)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,7.2vw,84px);line-height:1.28;letter-spacing:.06em}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(115%);transition:transform 1.2s var(--ease)}
+body.loaded .hero h1 .line span{transform:none}
+body.loaded .hero h1 .line:nth-child(2) span{transition-delay:.16s}
+body.loaded .hero h1 .line:nth-child(3) span{transition-delay:.32s}
+.hero h1 em{font-style:normal;color:#f0b7ab;position:relative}
+.hero-sub{margin-top:26px;font-size:15px;line-height:2.1;color:rgba(255,255,255,.88);max-width:480px;opacity:0;transform:translateY(20px);transition:1s var(--ease) .55s}
+body.loaded .hero-sub{opacity:1;transform:none}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;opacity:0;transform:translateY(20px);transition:1s var(--ease) .72s}
+body.loaded .hero-cta{opacity:1;transform:none}
+.hero-vertical{writing-mode:vertical-rl;font-family:var(--serif);font-size:clamp(16px,2vw,21px);letter-spacing:.55em;line-height:2.2;border-right:1px solid rgba(255,255,255,.35);padding-right:22px;height:min(52vh,460px);opacity:0;transition:1.4s ease .9s}
+body.loaded .hero-vertical{opacity:1}
+.hero-vertical b{color:#f0b7ab;font-weight:600}
+.hero-meta{position:absolute;left:clamp(20px,5vw,64px);bottom:34px;z-index:3;display:flex;gap:12px;align-items:center}
+.dot{width:34px;height:3px;background:rgba(255,255,255,.32);border:0;cursor:pointer;position:relative;overflow:hidden;padding:0}
+.dot i{position:absolute;inset:0;background:var(--shu);transform:scaleX(0);transform-origin:left}
+.dot.active i{animation:progress 6s linear forwards}
+@keyframes progress{to{transform:scaleX(1)}}
+.slide-label{font-family:var(--en);letter-spacing:.3em;font-size:11px;margin-left:10px;text-transform:uppercase}
+.scroll-hint{position:absolute;right:clamp(20px,5vw,64px);bottom:26px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.4em;font-family:var(--en)}
+.scroll-hint::after{content:"";width:1px;height:52px;background:linear-gradient(#fff,transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--ai);color:var(--kinari);overflow:hidden;padding:16px 0;border-block:1px solid rgba(255,255,255,.08)}
+.marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--serif);letter-spacing:.4em;font-size:14px;padding:0 30px;white-space:nowrap;display:flex;align-items:center;gap:60px}
+.marquee-track b{color:#e8a598;font-weight:500}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Common ---------- */
+section{padding:clamp(84px,11vw,150px) clamp(20px,5vw,64px);position:relative}
+.wrap{max-width:1220px;margin:0 auto;position:relative}
+.sec-head{display:flex;align-items:flex-start;gap:clamp(20px,4vw,54px);margin-bottom:clamp(44px,6vw,72px)}
+.sec-head .vtitle{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.55em;color:var(--shu);border-right:1px solid var(--line);padding-right:16px;min-height:110px}
+.sec-head .en{font-family:var(--en);letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:var(--gold);margin-bottom:12px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(30px,4.6vw,50px);line-height:1.45;font-weight:600;letter-spacing:.05em;color:var(--ai)}
+.sec-head p{margin-top:16px;color:var(--muted);max-width:560px;font-size:15px}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.reveal.left{transform:translateX(-52px)} .reveal.right{transform:translateX(52px)}
+.reveal.zoom{transform:scale(.94)}
+.reveal.in{opacity:1;transform:none}
+.clip-reveal{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--ease)}
+.clip-reveal.in{clip-path:inset(0 0 0 0)}
+.img-frame{overflow:hidden;border-radius:4px;position:relative}
+.img-frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.img-frame:hover img{transform:scale(1.07)}
+.circle-badge{position:absolute;width:118px;height:118px;border-radius:50%;background:var(--shu);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--serif);letter-spacing:.18em;font-size:13px;line-height:1.7;z-index:3;box-shadow:0 20px 44px rgba(188,58,42,.35);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+
+/* concept */
+.concept-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,84px);align-items:center}
+.concept-img{height:min(68vh,620px)}
+.concept-img .circle-badge{right:-26px;top:36px}
+.concept-copy h3{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.7;color:var(--ai);margin-bottom:24px;font-weight:600}
+.concept-copy p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;border-top:1px solid var(--line);padding-top:30px}
+.stat b{font-family:var(--serif);font-size:40px;color:var(--ai);line-height:1;display:block}
+.stat b small{font-size:16px;color:var(--shu)}
+.stat span{font-size:11px;letter-spacing:.24em;color:var(--muted)}
+
+/* rooms */
+.rooms{background:var(--ai2);color:var(--kinari);overflow:hidden}
+.rooms::before{content:"室";position:absolute;right:-2%;top:2%;font-family:var(--serif);font-size:clamp(200px,30vw,420px);color:rgba(247,242,231,.045);line-height:1;pointer-events:none}
+.rooms .sec-head h2{color:var(--kinari)} .rooms .sec-head p{color:rgba(247,242,231,.66)}
+.room-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.room-tab{background:transparent;border:1px solid rgba(247,242,231,.35);color:var(--kinari);padding:13px 28px;border-radius:999px;font-family:var(--serif);letter-spacing:.22em;font-size:14px;cursor:pointer;transition:.45s var(--ease)}
+.room-tab:hover{border-color:#fff;transform:translateY(-2px)}
+.room-tab.active{background:var(--shu);border-color:var(--shu);box-shadow:0 14px 34px rgba(188,58,42,.4)}
+.room-panel{display:grid;grid-template-columns:1.35fr .85fr;gap:clamp(30px,5vw,64px);align-items:center}
+.room-img{height:min(62vh,560px)}
+.room-img img{transition:opacity .7s ease,transform 1.4s var(--ease)}
+.room-img.switching img{opacity:0;transform:scale(1.06)}
+.room-info .tag{color:#e8a598;letter-spacing:.4em;font-size:11px;font-family:var(--en);text-transform:uppercase}
+.room-info h3{font-family:var(--serif);font-size:clamp(28px,3.6vw,42px);margin:12px 0 18px;line-height:1.5}
+.room-info p{color:rgba(247,242,231,.74);font-size:15px}
+.room-spec{margin:28px 0;border-top:1px solid rgba(247,242,231,.18)}
+.room-spec div{display:flex;justify-content:space-between;gap:20px;padding:13px 2px;border-bottom:1px solid rgba(247,242,231,.18);font-size:13.5px}
+.room-spec dt{color:rgba(247,242,231,.55);letter-spacing:.2em}
+.room-price{font-family:var(--serif);font-size:15px;margin-bottom:26px}
+.room-price b{font-size:34px;color:#fff}
+.room-price span{color:#e8a598}
+
+/* onsen */
+.onsen-hero{height:min(76vh,680px);border-radius:6px;overflow:hidden;position:relative;margin-bottom:26px}
+.onsen-hero img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.onsen-hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px clamp(22px,4vw,52px) 34px;background:linear-gradient(transparent,rgba(18,34,56,.82));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.onsen-hero h3{font-family:var(--serif);font-size:clamp(24px,3.4vw,38px);line-height:1.5}
+.onsen-hero .v{writing-mode:vertical-rl;letter-spacing:.5em;font-family:var(--serif);font-size:13px;opacity:.9}
+.onsen-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.onsen-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:34px 30px;transition:.5s var(--ease);position:relative;overflow:hidden}
+.onsen-card::before{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(188,58,42,.25);border-radius:50%;right:-70px;top:-70px;transition:.6s var(--ease)}
+.onsen-card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(27,47,74,.13)}
+.onsen-card:hover::before{transform:scale(1.5);background:rgba(188,58,42,.05)}
+.onsen-card .num{font-family:var(--en);font-size:15px;letter-spacing:.3em;color:var(--shu)}
+.onsen-card h4{font-family:var(--serif);font-size:21px;color:var(--ai);margin:12px 0 10px}
+.onsen-card p{font-size:14px;color:var(--muted)}
+</style>
+<style>
+/* cuisine */
+.cuisine{background:linear-gradient(180deg,var(--kinari),var(--kinari2))}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.g-item{overflow:hidden;border-radius:5px;position:relative;cursor:zoom-in;border:0;padding:0;background:none}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .8s}
+.g-item:hover img{transform:scale(1.1)}
+.g-item figcaption{position:absolute;inset:auto 0 0;padding:44px 20px 16px;background:linear-gradient(transparent,rgba(18,34,56,.85));color:#fff;font-family:var(--serif);letter-spacing:.18em;font-size:14px;text-align:left;opacity:0;transform:translateY(10px);transition:.55s var(--ease)}
+.g-item:hover figcaption{opacity:1;transform:none}
+.g-item.big{grid-column:span 2;grid-row:span 2}
+.g-item.wide{grid-column:span 2}
+.course-note{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:34px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--shu);padding:24px 28px;border-radius:4px}
+.course-note b{font-family:var(--serif);color:var(--ai);letter-spacing:.15em}
+.course-note p{color:var(--muted);font-size:14px;flex:1;min-width:240px}
+
+/* timeline */
+.timeline{position:relative;max-width:860px;margin:0 auto;padding:10px 0}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);transform:translateX(-50%)}
+.tl-progress{position:absolute;left:50%;top:0;width:2px;height:0;background:linear-gradient(var(--shu),var(--gold));transform:translateX(-50%);transition:height .15s linear}
+.tl-item{position:relative;width:calc(50% - 52px);margin-bottom:56px}
+.tl-item:nth-child(odd){margin-left:auto;text-align:left}
+.tl-item:nth-child(even){text-align:right}
+.tl-dot{position:absolute;top:8px;width:17px;height:17px;border-radius:50%;background:var(--kinari);border:2px solid var(--shu);z-index:2;transition:.5s var(--ease)}
+.tl-item:nth-child(odd) .tl-dot{left:-61px}.tl-item:nth-child(even) .tl-dot{right:-61px}
+.tl-item.in .tl-dot{background:var(--shu);box-shadow:0 0 0 8px rgba(188,58,42,.16)}
+.tl-time{font-family:var(--en);letter-spacing:.3em;color:var(--shu);font-size:15px}
+.tl-item h4{font-family:var(--serif);font-size:22px;color:var(--ai);margin:6px 0 8px}
+.tl-item p{font-size:14px;color:var(--muted)}
+.tl-item .img-frame{height:190px;margin-top:16px}
+
+/* plans */
+.plans{background:var(--ai);color:var(--kinari);overflow:hidden}
+.plans::before{content:"";position:absolute;width:640px;height:640px;border:1px solid rgba(247,242,231,.12);border-radius:50%;left:-240px;bottom:-300px}
+.plans .sec-head h2{color:var(--kinari)} .plans .sec-head p{color:rgba(247,242,231,.66)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:rgba(247,242,231,.05);border:1px solid rgba(247,242,231,.18);border-radius:8px;padding:38px 32px;display:flex;flex-direction:column;transition:.55s var(--ease);position:relative}
+.plan:hover{transform:translateY(-10px);background:rgba(247,242,231,.09);border-color:rgba(247,242,231,.4)}
+.plan.featured{background:var(--kinari);color:var(--ink);box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.plan .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--shu);color:#fff;font-size:11px;letter-spacing:.28em;padding:7px 20px;border-radius:999px;white-space:nowrap;font-weight:700}
+.plan .en2{font-family:var(--en);letter-spacing:.35em;font-size:11px;text-transform:uppercase;opacity:.65}
+.plan h3{font-family:var(--serif);font-size:25px;margin:10px 0 14px;line-height:1.5}
+.plan ul{list-style:none;font-size:13.5px;flex:1;margin-bottom:26px}
+.plan li{padding:9px 0 9px 24px;position:relative;border-bottom:1px dashed rgba(140,130,110,.35)}
+.plan li::before{content:"◆";position:absolute;left:2px;color:var(--shu);font-size:9px;top:15px}
+.plan .price{font-family:var(--serif);margin-bottom:24px}
+.plan .price b{font-size:36px}.plan .price span{font-size:12px;opacity:.7}
+.plan .btn{justify-content:center}
+.plan:not(.featured) .btn{background:transparent;border-color:rgba(247,242,231,.55);color:var(--kinari)}
+.plan:not(.featured) .btn:hover{background:var(--shu);border-color:var(--shu)}
+
+/* access */
+.access-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,64px);align-items:stretch}
+.map{border-radius:6px;overflow:hidden;position:relative;min-height:420px;background:linear-gradient(150deg,#dfe4d8,#cfdcc9 45%,#b9cdb4)}
+.map img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.92}
+.map-pin{position:absolute;left:54%;top:42%;transform:translate(-50%,-100%);z-index:3;text-align:center;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 9px))}}
+.map-pin .pin{width:52px;height:52px;margin:0 auto;background:var(--shu);color:#fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 16px 34px rgba(188,58,42,.45)}
+.map-pin .pin span{transform:rotate(45deg);font-family:var(--serif);font-size:19px}
+.map-pin p{background:var(--ai2);color:#fff;font-family:var(--serif);letter-spacing:.2em;font-size:12px;padding:6px 16px;border-radius:999px;margin-bottom:10px;white-space:nowrap}
+.access-info h3{font-family:var(--serif);font-size:27px;color:var(--ai);margin-bottom:8px}
+.access-info address{font-style:normal;color:var(--muted);font-size:14.5px;margin-bottom:26px}
+.route{border-top:1px solid var(--line)}
+.route div{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:18px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.route dt{font-family:var(--serif);color:var(--shu);letter-spacing:.18em}
+.route dd{color:var(--muted)} .route dd b{color:var(--ink)}
+
+/* reserve CTA */
+.reserve{padding:0}
+.reserve-inner{position:relative;padding:clamp(90px,12vw,160px) clamp(20px,5vw,64px);color:#fff;overflow:hidden;text-align:center}
+.reserve-inner>img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover}
+.reserve-inner::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,34,56,.72),rgba(18,34,56,.86))}
+.reserve-box{position:relative;z-index:2;max-width:880px;margin:0 auto}
+.reserve-box .en{font-family:var(--en);letter-spacing:.45em;text-transform:uppercase;font-size:11px;color:#e8a598}
+.reserve-box h2{font-family:var(--serif);font-size:clamp(32px,5vw,54px);line-height:1.5;margin:16px 0 14px;font-weight:600}
+.reserve-box>p{color:rgba(255,255,255,.82);font-size:15px;margin-bottom:42px}
+.booking{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;background:rgba(251,248,241,.97);padding:16px;border-radius:10px;text-align:left;box-shadow:0 34px 80px rgba(0,0,0,.4)}
+.booking label{font-size:10.5px;letter-spacing:.28em;color:var(--muted);display:block;padding:4px 8px 0}
+.booking input,.booking select{width:100%;border:0;background:transparent;font-family:var(--serif);font-size:17px;color:var(--ai);padding:5px 8px 8px;outline:none;border-bottom:1px solid var(--line)}
+.booking .btn{align-self:stretch;justify-content:center;border-radius:7px;padding-inline:34px}
+.booking-msg{margin-top:20px;font-family:var(--serif);letter-spacing:.14em;min-height:28px;color:#ffd9d1}
+
+/* footer */
+footer{background:var(--ai2);color:rgba(247,242,231,.78);padding:78px clamp(20px,5vw,64px) 36px}
+.foot-grid{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;padding-bottom:52px;border-bottom:1px solid rgba(247,242,231,.15)}
+footer .logo{color:var(--kinari);margin-bottom:20px}
+footer p,footer li{font-size:13.5px;line-height:2.1}
+footer h5{font-family:var(--serif);color:var(--kinari);letter-spacing:.3em;font-size:14px;margin-bottom:18px}
+footer ul{list-style:none} footer a:hover{color:#e8a598}
+.copy{max-width:1220px;margin:28px auto 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.14em;opacity:.65}
+
+/* lightbox / toast */
+#lightbox{position:fixed;inset:0;z-index:500;background:rgba(10,18,30,.93);display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;transition:.5s var(--ease);cursor:zoom-out}
+#lightbox.open{opacity:1;visibility:visible}
+#lightbox figure{max-width:min(980px,94vw);transform:scale(.94);transition:.55s var(--ease)}
+#lightbox.open figure{transform:none}
+#lightbox img{max-height:80vh;width:100%;object-fit:contain;border-radius:5px}
+#lightbox figcaption{color:var(--kinari);font-family:var(--serif);letter-spacing:.3em;text-align:center;margin-top:18px}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:180;width:52px;height:52px;border-radius:50%;border:0;background:var(--ai);color:#fff;font-size:18px;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(14px);transition:.45s var(--ease);box-shadow:0 16px 36px rgba(18,34,56,.35)}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{background:var(--shu)}
+
+/* responsive */
+@media(max-width:1020px){
+  nav.desk{display:none} #burger{display:block} .side-text{display:none}
+  .concept-grid,.room-panel,.access-grid{grid-template-columns:1fr}
+  .onsen-cards,.plan-grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .booking{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .hero-vertical{display:none}
+  .hero-inner{padding-bottom:104px}
+  .onsen-cards,.plan-grid,.foot-grid{grid-template-columns:1fr}
+  .sec-head{gap:18px}.sec-head .vtitle{min-height:84px;padding-right:12px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:10px}.stat b{font-size:30px}
+  .concept-img .circle-badge{right:14px;width:96px;height:96px;font-size:11px}
+  .tl-line,.tl-progress{left:10px}
+  .tl-item{width:calc(100% - 48px);margin-left:48px!important;text-align:left!important}
+  .tl-item .tl-dot{left:-45px!important;right:auto!important}
+  .booking{grid-template-columns:1fr}
+  .gallery{grid-auto-rows:150px}
+  .route div{grid-template-columns:84px 1fr}
+  .onsen-hero figcaption{flex-direction:column;align-items:flex-start}
+  .onsen-hero .v{writing-mode:horizontal-tb}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.clip-reveal,.hero h1 .line span,.hero-sub,.hero-cta,.hero-vertical{opacity:1!important;transform:none!important;clip-path:none!important}
+  #loader{display:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="loader" aria-hidden="true">
+  <div class="ring">
+    <svg viewBox="0 0 160 160"><circle class="track" cx="80" cy="80" r="70"/><circle class="draw" cx="80" cy="80" r="70"/></svg>
+    <div class="sora">そら</div>
+  </div>
+  <p>湯宿 そら</p>
+</div>
+
+<header id="header">
+  <a class="logo" href="#top" aria-label="湯宿 そら トップへ">
+    <span class="logo-mark">空</span>
+    <span><b>湯宿 そら</b><small>Yuyado Sora · Arima</small></span>
+  </a>
+  <nav class="desk" aria-label="メインナビゲーション">
+    <a href="#concept">お宿について</a><a href="#rooms">お部屋</a><a href="#onsen">温泉</a>
+    <a href="#cuisine">お料理</a><a href="#stay">過ごし方</a><a href="#access">アクセス</a>
+    <a class="btn" href="#reserve">ご予約</a>
+  </nav>
+  <button id="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav id="mobileMenu" aria-label="モバイルメニュー">
+  <a href="#concept">お宿について</a><a href="#rooms">お部屋</a><a href="#onsen">温泉</a>
+  <a href="#cuisine">お料理</a><a href="#stay">過ごし方</a><a href="#plan">プラン</a>
+  <a href="#access">アクセス</a><a href="#reserve">ご予約</a>
+</nav>
+
+<div class="side-text">有馬温泉 ― 湯宿 そら</div>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="slides" id="slides">
+    <div class="slide active"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2000&auto=format&fit=crop" alt="湯けむり立つ温泉の湯船"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2000&auto=format&fit=crop" alt="日本の古い町並みと夕景"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=2000&auto=format&fit=crop" alt="静謐な和モダンの客室"></div>
+  </div>
+  <div class="enso" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Arima Onsen · Est. 1962</p>
+      <h1>
+        <span class="line"><span>空にほどける、</span></span>
+        <span class="line"><span><em>湯</em>の時間。</span></span>
+      </h1>
+      <p class="hero-sub">六甲の山あい、有馬の湯に身を委ねる。全十二室の小さな宿で、金泉と銀泉、季節の膳、そして何もしない贅沢をお届けします。</p>
+      <div class="hero-cta">
+        <a class="btn" href="#reserve">空室を調べる →</a>
+        <a class="btn ghost" href="#rooms">お部屋を見る</a>
+      </div>
+    </div>
+    <p class="hero-vertical">湯けむりの向こうに、<b>空</b>がある。</p>
+  </div>
+  <div class="hero-meta" id="dots">
+    <button class="dot active" aria-label="スライド1"><i></i></button>
+    <button class="dot" aria-label="スライド2"><i></i></button>
+    <button class="dot" aria-label="スライド3"><i></i></button>
+    <span class="slide-label" id="slideLabel">01 — Onsen</span>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+  <span>金泉 <b>◆</b> 銀泉 <b>◆</b> 露天風呂付き客室 <b>◆</b> 季節の懐石 <b>◆</b> 全十二室 <b>◆</b> 有馬温泉 <b>◆</b></span>
+</div></div>
+
+<!-- CONCEPT -->
+<section id="concept"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="vtitle">お宿について</p>
+    <div><p class="en">Concept</p><h2>山と湯に抱かれて、<br>心がほどける宿。</h2></div>
+  </div>
+  <div class="concept-grid">
+    <figure class="img-frame concept-img clip-reveal" data-parallax-wrap>
+      <img data-parallax="0.08" src="https://images.unsplash.com/photo-1545569341-28eb8b30979d?q=80&w=1600&auto=format&fit=crop" alt="山あいに佇む日本の建築" style="height:112%">
+      <span class="circle-badge">全十二室<br>静寂の宿</span>
+    </figure>
+    <div class="concept-copy">
+      <h3 class="reveal">「そら」は、湯上がりに<br>見上げる空の名前です。</h3>
+      <p class="reveal" style="--d:.1s">1962年、有馬の湯元近くに生まれた小さな宿。生成りの壁、藍の暖簾、朱の差し色。和の素材と現代の快適さを重ねた空間で、日常の速度をそっと手放していただく場所を目指してきました。</p>
+      <p class="reveal" style="--d:.2s">客室はわずか十二室。廊下で人とすれ違うことも少なく、湯船では山の風と鳥の声だけが聞こえます。どうぞ、空っぽになってお帰りください。</p>
+      <div class="stats reveal" style="--d:.3s">
+        <div class="stat"><b><span data-count="12">0</span><small> 室</small></b><span>客室数</span></div>
+        <div class="stat"><b><span data-count="63">0</span><small> 年</small></b><span>創業からの歩み</span></div>
+        <div class="stat"><b><span data-count="2">0</span><small> 種</small></b><span>金泉と銀泉</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="vtitle">お部屋</p>
+    <div><p class="en">Rooms</p><h2>三つの趣、三つの眠り。</h2>
+    <p>畳の香り、藍の寝具、窓いっぱいの緑。過ごし方に合わせてお選びください。</p></div>
+  </div>
+  <div class="room-tabs reveal" role="tablist" aria-label="部屋タイプ">
+    <button class="room-tab active" data-room="0" role="tab" aria-selected="true">空の間 ― 露天付き</button>
+    <button class="room-tab" data-room="1" role="tab" aria-selected="false">藍の間 ― 和モダン</button>
+    <button class="room-tab" data-room="2" role="tab" aria-selected="false">朱の間 ― 特別室</button>
+  </div>
+  <div class="room-panel">
+    <figure class="img-frame room-img reveal left" id="roomImgWrap">
+      <img id="roomImg" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1800&auto=format&fit=crop" alt="露天風呂付き客室">
+    </figure>
+    <div class="room-info reveal right">
+      <p class="tag" id="roomTag">Sora no Ma — Private Open-Air Bath</p>
+      <h3 id="roomName">空の間</h3>
+      <p id="roomDesc">専用露天風呂とテラスを備えた、当宿いちばん人気のお部屋。湯に浸かりながら六甲の稜線を眺め、夜は星空の下で長湯をどうぞ。</p>
+      <dl class="room-spec">
+        <div><dt>広さ</dt><dd id="roomSize">52㎡（和室10畳＋ベッドルーム）</dd></div>
+        <div><dt>定員</dt><dd id="roomCap">2〜4名</dd></div>
+        <div><dt>眺望</dt><dd id="roomView">六甲山・有馬の町並み</dd></div>
+        <div><dt>設備</dt><dd id="roomAmen">専用露天風呂／テラス／檜の内湯</dd></div>
+      </dl>
+      <p class="room-price">1泊2食付き <span>お一人様</span> <b id="roomPrice">¥38,500</b> 〜</p>
+      <a class="btn" href="#reserve">この部屋で予約する →</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- ONSEN -->
+<section id="onsen"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="vtitle">温泉</p>
+    <div><p class="en">Onsen</p><h2>金泉と銀泉、<br>二つの湯に浸かる。</h2>
+    <p>有馬名物の含鉄泉「金泉」と、無色透明の炭酸泉「銀泉」。源泉かけ流しでご用意しています。</p></div>
+  </div>
+  <figure class="onsen-hero reveal zoom">
+    <img data-parallax="0.12" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2000&auto=format&fit=crop" alt="静かな温泉の湯船と石組み">
+    <figcaption>
+      <h3>大浴場「空の湯」<br><small style="font-size:14px;letter-spacing:.2em;opacity:.85">6:00 – 24:00 ／ 男女入替制</small></h3>
+      <p class="v">湯けむり、山の風</p>
+    </figcaption>
+  </figure>
+  <div class="onsen-cards">
+    <article class="onsen-card reveal"><p class="num">01 / KINSEN</p><h4>金泉 ― 温まる湯</h4><p>鉄分を含む赤褐色の湯。体の芯まで温まり、湯冷めしにくいのが特長です。冷えや疲労回復に。</p></article>
+    <article class="onsen-card reveal" style="--d:.12s"><p class="num">02 / GINSEN</p><h4>銀泉 ― 澄む湯</h4><p>無色透明の炭酸泉。肌に細かな泡がつき、上がったあとはすべすべに。美肌の湯として親しまれています。</p></article>
+    <article class="onsen-card reveal" style="--d:.24s"><p class="num">03 / PRIVATE</p><h4>貸切風呂「月・星」</h4><p>45分単位でご利用いただける二つの貸切風呂。ご家族やお二人で、誰にも気兼ねなくどうぞ。無料・予約制。</p></article>
+  </div>
+</div></section>
+
+
+
+<!-- CUISINE -->
+<section class="cuisine" id="cuisine"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="vtitle">お料理</p>
+    <div><p class="en">Cuisine</p><h2>山の恵みを、<br>一皿ごとに。</h2>
+    <p>丹波・摂津の旬を集めた会席「そら膳」。器は有馬の窯元、器に映るのは季節そのものです。</p></div>
+  </div>
+  <div class="gallery">
+    <button class="g-item big reveal zoom" data-caption="先付 ― 季節の小鉢盛り"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop" alt="会席料理の盛り付け"><figcaption>先付 ― 季節の小鉢盛り</figcaption></button>
+    <button class="g-item reveal zoom" style="--d:.08s" data-caption="造里 ― 明石の鮮魚"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1200&auto=format&fit=crop" alt="鮮魚の造里"><figcaption>造里 ― 明石の鮮魚</figcaption></button>
+    <button class="g-item reveal zoom" style="--d:.16s" data-caption="焼物 ― 銀鱈の幽庵焼き"><img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=1200&auto=format&fit=crop" alt="焼き魚の一皿"><figcaption>焼物 ― 銀鱈の幽庵焼き</figcaption></button>
+    <button class="g-item wide reveal zoom" style="--d:.1s" data-caption="食事処「藍」― 個室でゆったりと"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop" alt="落ち着いた食事処の内観"><figcaption>食事処「藍」― 個室でゆったりと</figcaption></button>
+    <button class="g-item reveal zoom" style="--d:.18s" data-caption="甘味 ― 抹茶と季節の果物"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200&auto=format&fit=crop" alt="色鮮やかな一皿"><figcaption>甘味 ― 抹茶と季節の果物</figcaption></button>
+    <button class="g-item reveal zoom" style="--d:.26s" data-caption="朝餉 ― 土鍋ごはんと焼き魚"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop" alt="朝食の食卓"><figcaption>朝餉 ― 土鍋ごはんと焼き魚</figcaption></button>
+  </div>
+  <div class="course-note reveal">
+    <b>夕食 18:00 / 18:30</b>
+    <p>アレルギー・苦手な食材はご予約時にお知らせください。ベジタリアン対応の「山菜会席」もご用意しております（3日前まで要予約）。</p>
+    <a class="btn ai" href="#reserve">お食事付きプラン →</a>
+  </div>
+</div></section>
+
+<!-- TIMELINE -->
+<section id="stay"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="vtitle">過ごし方</p>
+    <div><p class="en">A Day at Sora</p><h2>一日の流れ、<br>湯とともに。</h2></div>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="tl-line"></div><div class="tl-progress" id="tlProgress"></div>
+    <article class="tl-item reveal right"><span class="tl-dot"></span>
+      <p class="tl-time">15:00 — CHECK IN</p><h4>抹茶と有馬名物でお迎え</h4>
+      <p>ロビー「空の間」で一服。チェックイン手続きはお座りいただいたまま、ゆっくりとどうぞ。</p>
+      <figure class="img-frame"><img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?q=80&w=1200&auto=format&fit=crop" alt="宿のロビー"></figure>
+    </article>
+    <article class="tl-item reveal left"><span class="tl-dot"></span>
+      <p class="tl-time">16:00 — ONSEN</p><h4>まずは金泉で、旅の疲れをほどく</h4>
+      <p>夕食前のひと風呂がおすすめ。湯上がりにはラウンジで有馬サイダーと地酒の試飲を。</p>
+      <figure class="img-frame"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=1200&auto=format&fit=crop" alt="湯上がりのくつろぎ"></figure>
+    </article>
+    <article class="tl-item reveal right"><span class="tl-dot"></span>
+      <p class="tl-time">18:30 — DINNER</p><h4>個室で会席「そら膳」</h4>
+      <p>全八品の季節の膳。地酒のペアリングとともに、器と味わいの移ろいをお楽しみください。</p>
+      <figure class="img-frame"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" alt="夕食の会席"></figure>
+    </article>
+    <article class="tl-item reveal left"><span class="tl-dot"></span>
+      <p class="tl-time">21:30 — NIGHT</p><h4>貸切風呂と、星空のテラス</h4>
+      <p>夜の貸切風呂「星」で静かな時間を。湯上がりはテラスで山の夜風に吹かれて。</p>
+      <figure class="img-frame"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=1200&auto=format&fit=crop" alt="夜の客室"></figure>
+    </article>
+    <article class="tl-item reveal right"><span class="tl-dot"></span>
+      <p class="tl-time">07:30 — MORNING</p><h4>朝風呂と、土鍋ごはんの朝餉</h4>
+      <p>朝の銀泉で目を覚まし、炊きたての土鍋ごはんを。チェックアウトは11時までゆっくりと。</p>
+      <figure class="img-frame"><img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=1200&auto=format&fit=crop" alt="朝の光に包まれる宿"></figure>
+    </article>
+  </div>
+</div></section>
+
+<!-- PLANS -->
+<section class="plans" id="plan"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="vtitle">プラン</p>
+    <div><p class="en">Plans</p><h2>おすすめの滞在プラン</h2>
+    <p>料金はお一人様・1泊2食付き・税込。入湯税150円が別途かかります。</p></div>
+  </div>
+  <div class="plan-grid">
+    <article class="plan reveal">
+      <p class="en2">Standard</p><h3>基本会席プラン</h3>
+      <ul><li>藍の間（和モダンツイン）</li><li>季節の会席「そら膳」全八品</li><li>貸切風呂45分 無料</li><li>チェックアウト11:00</li></ul>
+      <p class="price"><b>¥26,400</b> <span>〜 / お一人様</span></p>
+      <a class="btn" href="#reserve">このプランで予約</a>
+    </article>
+    <article class="plan featured reveal" style="--d:.12s">
+      <span class="badge">いちばん人気</span>
+      <p class="en2">Private Bath</p><h3>露天風呂付き<br>「空の間」プラン</h3>
+      <ul><li>専用露天風呂・テラス付き客室</li><li>特選会席＋地酒ペアリング</li><li>湯上がりドリンク・夜食付き</li><li>レイトチェックアウト12:00</li></ul>
+      <p class="price"><b>¥38,500</b> <span>〜 / お一人様</span></p>
+      <a class="btn" href="#reserve">このプランで予約</a>
+    </article>
+    <article class="plan reveal" style="--d:.24s">
+      <p class="en2">Anniversary</p><h3>記念日プラン</h3>
+      <ul><li>朱の間（特別室）</li><li>シャンパン＆花束のご用意</li><li>貸切風呂「星」優先予約</li><li>記念写真・メッセージカード</li></ul>
+      <p class="price"><b>¥46,200</b> <span>〜 / お一人様</span></p>
+      <a class="btn" href="#reserve">このプランで予約</a>
+    </article>
+  </div>
+</div></section>
+
+<!-- ACCESS -->
+<section id="access"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="vtitle">アクセス</p>
+    <div><p class="en">Access</p><h2>有馬温泉の中心へ、<br>歩いてすぐ。</h2></div>
+  </div>
+  <div class="access-grid">
+    <div class="map reveal left" aria-label="周辺イメージ">
+      <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=1600&auto=format&fit=crop" alt="有馬の山あいの風景">
+      <div class="map-pin"><p>湯宿 そら</p><div class="pin"><span>空</span></div></div>
+    </div>
+    <div class="access-info reveal right">
+      <h3>湯宿 そら</h3>
+      <address>〒651-1401 兵庫県神戸市北区有馬町 1234-5<br>TEL 078-000-0000（9:00–19:00）</address>
+      <dl class="route">
+        <div><dt>電車</dt><dd>神戸電鉄 <b>有馬温泉駅</b>より徒歩7分。駅からの無料送迎あり（要予約）。</dd></div>
+        <div><dt>バス</dt><dd>三宮・新大阪から高速バス「有馬温泉」下車、徒歩5分。</dd></div>
+        <div><dt>お車</dt><dd>中国自動車道 <b>西宮北IC</b>より約15分。駐車場12台（無料・要予約）。</dd></div>
+        <div><dt>周辺</dt><dd>金の湯・銀の湯まで徒歩4分。有馬玩具博物館、瑞宝寺公園も徒歩圏内。</dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve"><div class="reserve-inner">
+  <img data-parallax="0.1" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2000&auto=format&fit=crop" alt="夕景に包まれる温泉宿">
+  <div class="reserve-box">
+    <p class="en reveal">Reservation</p>
+    <h2 class="reveal">空にほどける一日を、<br>ご予約ください。</h2>
+    <p class="reveal">公式サイトからのご予約で、貸切風呂の優先予約とウェルカムドリンクをプレゼント。</p>
+    <form class="booking reveal" id="bookingForm">
+      <div><label for="checkin">チェックイン</label><input type="date" id="checkin" required></div>
+      <div><label for="nights">宿泊数</label>
+        <select id="nights"><option value="1">1泊</option><option value="2">2泊</option><option value="3">3泊以上</option></select></div>
+      <div><label for="guests">人数</label>
+        <select id="guests"><option value="2">2名</option><option value="1">1名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名以上</option></select></div>
+      <button class="btn" type="submit">空室を調べる</button>
+    </form>
+    <p class="booking-msg" id="bookingMsg" role="status" aria-live="polite"></p>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark">空</span><span><b>湯宿 そら</b><small>Yuyado Sora · Arima</small></span></a>
+      <p>〒651-1401 兵庫県神戸市北区有馬町 1234-5<br>TEL 078-000-0000 ／ FAX 078-000-0001<br>チェックイン 15:00 ／ チェックアウト 11:00</p>
+    </div>
+    <div><h5>ご案内</h5><ul>
+      <li><a href="#concept">お宿について</a></li><li><a href="#rooms">お部屋</a></li>
+      <li><a href="#onsen">温泉</a></li><li><a href="#cuisine">お料理</a></li><li><a href="#plan">プラン・料金</a></li>
+    </ul></div>
+    <div><h5>サポート</h5><ul>
+      <li><a href="#access">アクセス</a></li><li><a href="#reserve">ご予約</a></li>
+      <li><a href="#stay">過ごし方</a></li><li><a href="#top">よくあるご質問</a></li><li><a href="#top">プライバシーポリシー</a></li>
+    </ul></div>
+  </div>
+  <div class="copy"><span>© 2026 Yuyado Sora. All rights reserved.</span><span>ARIMA ONSEN · KOBE · JAPAN</span></div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-label="画像拡大表示">
+  <figure><img id="lightboxImg" src="" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+</div>
+<button id="toTop" aria-label="ページ上部へ戻る">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Loader */
+  var loader = document.getElementById("loader");
+  function finishLoad(){
+    loader.classList.add("done");
+    document.body.classList.remove("locked");
+    document.body.classList.add("loaded");
+    setTimeout(function(){ loader.remove(); }, 1000);
+  }
+  if (reduced) { finishLoad(); }
+  else { window.addEventListener("load", function(){ setTimeout(finishLoad, 1250); });
+         setTimeout(finishLoad, 3200); } /* safety */
+
+  /* Header + toTop */
+  var header = document.getElementById("header"), toTop = document.getElementById("toTop");
+  function onScrollHeader(){
+    header.classList.toggle("scrolled", window.scrollY > 60);
+    toTop.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", onScrollHeader, {passive:true}); onScrollHeader();
+  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); });
+
+  /* Mobile menu */
+  var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    burger.classList.toggle("open", open); menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    document.body.classList.toggle("locked", open);
+    menu.querySelectorAll("a").forEach(function(a,i){ a.style.transitionDelay = open ? (0.15 + i*0.06) + "s" : "0s"; });
+  }
+  burger.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+
+  /* Marquee duplicate for seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Hero slideshow */
+  var slides = document.querySelectorAll(".slide"), dots = document.querySelectorAll(".dot");
+  var label = document.getElementById("slideLabel");
+  var labels = ["01 — Onsen","02 — Arima Town","03 — Guest Room"];
+  var cur = 0, timer = null;
+  function go(n){
+    slides[cur].classList.remove("active"); dots[cur].classList.remove("active");
+    cur = (n + slides.length) % slides.length;
+    void slides[cur].offsetWidth;
+    slides[cur].classList.add("active");
+    var d = dots[cur]; d.classList.remove("active"); void d.offsetWidth; d.classList.add("active");
+    label.textContent = labels[cur];
+  }
+  function auto(){ if(!reduced){ clearInterval(timer); timer = setInterval(function(){ go(cur+1); }, 6000); } }
+  dots.forEach(function(d,i){ d.addEventListener("click", function(){ go(i); auto(); }); });
+  auto();
+
+  /* Reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.16, rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".reveal,.clip-reveal,.tl-item").forEach(function(el){ io.observe(el); });
+
+  /* Count-up stats */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      var target = +e.target.dataset.count, start = null;
+      if(reduced){ e.target.textContent = target; return; }
+      function step(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts-start)/1400, 1);
+        e.target.textContent = Math.round(target * (1-Math.pow(1-p,3)));
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+
+  /* Parallax */
+  var pEls = document.querySelectorAll("[data-parallax]");
+  if(!reduced && pEls.length){
+    var ticking = false;
+    function parallax(){
+      pEls.forEach(function(el){
+        var r = el.parentElement.getBoundingClientRect();
+        if(r.bottom < 0 || r.top > innerHeight) return;
+        var offset = (r.top + r.height/2 - innerHeight/2) * -parseFloat(el.dataset.parallax);
+        el.style.transform = "translateY(" + offset.toFixed(1) + "px)";
+      });
+      ticking = false;
+    }
+    window.addEventListener("scroll", function(){
+      if(!ticking){ ticking = true; requestAnimationFrame(parallax); }
+    }, {passive:true});
+    parallax();
+  }
+
+  /* Room tabs */
+  var rooms = [
+    {tag:"Sora no Ma — Private Open-Air Bath", name:"空の間",
+     desc:"専用露天風呂とテラスを備えた、当宿いちばん人気のお部屋。湯に浸かりながら六甲の稜線を眺め、夜は星空の下で長湯をどうぞ。",
+     size:"52㎡（和室10畳＋ベッドルーム）", cap:"2〜4名", view:"六甲山・有馬の町並み",
+     amen:"専用露天風呂／テラス／檜の内湯", price:"¥38,500",
+     img:"https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1800&auto=format&fit=crop", alt:"露天風呂付き客室「空の間」"},
+    {tag:"Ai no Ma — Japanese Modern Twin", name:"藍の間",
+     desc:"藍染めの寝具と生成りの壁、畳の小上がり。和の落ち着きとベッドの快適さを両立した、カップルやご友人同士に人気のお部屋です。",
+     size:"38㎡（和室8畳＋ツインベッド）", cap:"2〜3名", view:"中庭・紅葉の庭",
+     amen:"檜の内湯／小上がり／読書灯", price:"¥26,400",
+     img:"https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=1800&auto=format&fit=crop", alt:"和モダンツイン「藍の間」"},
+    {tag:"Shu no Ma — Suite", name:"朱の間",
+     desc:"朱の差し色が映える特別室。広縁のソファで山を眺め、専用ダイニングでお部屋食も可能です。記念日や三世代のご旅行に。",
+     size:"74㎡（和室12畳＋寝室＋広縁）", cap:"2〜5名", view:"六甲山・有馬の町並み（一望）",
+     amen:"専用ダイニング／檜風呂／広縁ソファ", price:"¥46,200",
+     img:"https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=1800&auto=format&fit=crop", alt:"特別室「朱の間」"}
+  ];
+  var tabs = document.querySelectorAll(".room-tab"), wrap = document.getElementById("roomImgWrap");
+  var fields = {tag:"roomTag",name:"roomName",desc:"roomDesc",size:"roomSize",cap:"roomCap",view:"roomView",amen:"roomAmen",price:"roomPrice"};
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      if(tab.classList.contains("active")) return;
+      tabs.forEach(function(t){ t.classList.remove("active"); t.setAttribute("aria-selected","false"); });
+      tab.classList.add("active"); tab.setAttribute("aria-selected","true");
+      var r = rooms[+tab.dataset.room];
+      wrap.classList.add("switching");
+      setTimeout(function(){
+        var img = document.getElementById("roomImg");
+        img.src = r.img; img.alt = r.alt;
+        Object.keys(fields).forEach(function(k){ document.getElementById(fields[k]).textContent = r[k]; });
+        img.onload = function(){ wrap.classList.remove("switching"); };
+        setTimeout(function(){ wrap.classList.remove("switching"); }, 600);
+      }, reduced ? 0 : 380);
+    });
+  });
+
+  /* Timeline progress line */
+  var tl = document.getElementById("timeline"), prog = document.getElementById("tlProgress");
+  function tlScroll(){
+    var r = tl.getBoundingClientRect();
+    var p = Math.min(Math.max((innerHeight*0.72 - r.top) / r.height, 0), 1);
+    prog.style.height = (p*100) + "%";
+  }
+  window.addEventListener("scroll", tlScroll, {passive:true}); tlScroll();
+
+  /* Gallery lightbox */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightboxImg"), lbCap = document.getElementById("lightboxCap");
+  document.querySelectorAll(".g-item").forEach(function(item){
+    item.addEventListener("click", function(){
+      var img = item.querySelector("img");
+      lbImg.src = img.src.replace("w=1200","w=1800").replace("w=1600","w=1800");
+      lbImg.alt = img.alt; lbCap.textContent = item.dataset.caption || "";
+      lb.classList.add("open"); document.body.classList.add("locked");
+    });
+  });
+  function closeLb(){ lb.classList.remove("open"); document.body.classList.remove("locked"); }
+  lb.addEventListener("click", closeLb);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeLb(); setMenu(false); } });
+
+  /* Booking form (demo) */
+  var form = document.getElementById("bookingForm"), msg = document.getElementById("bookingMsg");
+  var dateInput = document.getElementById("checkin");
+  var today = new Date(); today.setDate(today.getDate()+1);
+  dateInput.min = today.toISOString().slice(0,10);
+  dateInput.value = dateInput.min;
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = new Date(dateInput.value + "T00:00:00");
+    var fmt = d.toLocaleDateString("ja-JP", {year:"numeric",month:"long",day:"numeric",weekday:"short"});
+    var nights = document.getElementById("nights").selectedOptions[0].textContent;
+    var guests = document.getElementById("guests").selectedOptions[0].textContent;
+    msg.textContent = "○ " + fmt + "から" + nights + "・" + guests + " ― お部屋をご用意できます。続きはお電話（078-000-0000）でも承ります。";
+  });
+})();
+</script>
+<script>/* imgFallback */document.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&!t.dataset.fb){t.dataset.fb=1;t.src='https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1600&auto=format&fit=crop';}},true);</script>
+</body>
+</html>

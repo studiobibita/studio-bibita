@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ホームページ制作サンプル｜Studio bibita</title>
+<meta name="description" content="Studio bibitaのホームページ制作サンプル集。美容クリニック・飲食店・パーソナルジム・温泉旅館の4ジャンル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0908;--gold:#c9a45c;--gold2:#e8cf9a;--text:#f3ede2;--muted:#a89f8d;--line:rgba(201,164,92,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans JP",sans-serif;line-height:1.8;overflow-x:hidden}
+::selection{background:var(--gold);color:#0a0908}
+#loader{position:fixed;inset:0;background:#060505;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#loader.done{transform:translateY(-100%)}
+#loader .logo{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,6vw,44px);letter-spacing:.35em;color:var(--gold2)}
+#loader .logo span{display:inline-block;opacity:0;transform:translateY(24px);animation:rise .7s cubic-bezier(.22,1,.36,1) forwards}
+#loader .bar{width:min(240px,60vw);height:1px;background:rgba(255,255,255,.15);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--gold);animation:fill 1.2s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fill{to{width:100%}}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,56px);transition:.4s}
+header.scrolled{background:rgba(10,9,8,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:14px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:.28em;color:var(--text);text-decoration:none}
+.brand b{color:var(--gold);font-weight:600}
+header nav a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.18em;margin-left:28px;transition:.3s}
+header nav a:hover{color:var(--gold2)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 80px;position:relative;background:radial-gradient(ellipse 80% 55% at 50% 38%,rgba(201,164,92,.16),transparent 65%),var(--bg)}
+.hero .en{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.4em;font-size:clamp(13px,2.4vw,16px);text-transform:uppercase}
+.hero h1{font-family:"Shippori Mincho",serif;font-weight:600;font-size:clamp(34px,7.5vw,72px);line-height:1.45;margin:26px 0 22px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+body.loaded .hero h1 .line span{transform:none}
+.hero p{color:var(--muted);max-width:620px;font-size:clamp(14px,2.6vw,16px)}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:11px;letter-spacing:.35em;text-align:center}
+.scroll-hint::after{content:"";display:block;width:1px;height:52px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;white-space:nowrap}
+.marquee .track{display:inline-block;animation:mq 26s linear infinite;font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--muted);font-size:15px}
+.marquee .track b{color:var(--gold);font-weight:500}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:clamp(70px,11vw,130px) clamp(20px,6vw,72px);max-width:1280px;margin:0 auto}
+.sec-head{margin-bottom:52px}
+.sec-head .en{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.35em;font-size:14px;text-transform:uppercase}
+.sec-head h2{font-family:"Shippori Mincho",serif;font-size:clamp(28px,5vw,44px);font-weight:600;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3.5vw,40px)}
+.card{position:relative;display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);overflow:hidden;background:#111009}
+.card .img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.card .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.1s cubic-bezier(.22,1,.36,1),filter .6s;filter:saturate(.92)}
+.card:hover .img img{transform:scale(1.02);filter:saturate(1.08)}
+.card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,8,.55),transparent 55%)}
+.card .num{position:absolute;top:18px;left:22px;z-index:2;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold2);letter-spacing:.2em}
+.card .body{padding:26px 28px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.card .genre{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.card h3{font-family:"Shippori Mincho",serif;font-size:clamp(21px,3.4vw,28px);font-weight:600;margin:6px 0 8px}
+.card p{color:var(--muted);font-size:14px}
+.card .arrow{flex:none;width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:19px;transition:.45s cubic-bezier(.22,1,.36,1)}
+.card:hover .arrow{background:var(--gold);color:#0a0908;transform:rotate(-38deg)}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.note{border:1px solid var(--line);padding:clamp(28px,5vw,48px);text-align:center;background:linear-gradient(160deg,rgba(201,164,92,.09),transparent 60%)}
+.note h2{font-family:"Shippori Mincho",serif;font-size:clamp(24px,4.4vw,36px);font-weight:600;margin-bottom:16px}
+.note p{color:var(--muted);max-width:640px;margin:0 auto 28px;font-size:15px}
+.btn{display:inline-block;padding:16px 44px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;letter-spacing:.22em;font-size:14px;position:relative;overflow:hidden;transition:color .4s;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.76,0,.24,1);z-index:-1}
+.btn:hover{color:#0a0908}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+footer{border-top:1px solid var(--line);padding:44px 24px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em}
+footer .brand{font-size:19px;display:inline-block;margin-bottom:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header nav{display:none}.card .body{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="logo" id="loaderLogo">Studio bibita</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<header id="header">
+  <a class="brand" href="https://studiobibita.loc.cc/">Studio <b>bibita</b></a>
+  <nav>
+    <a href="#samples">SAMPLES</a>
+    <a href="https://studiobibita.loc.cc/">HOME</a>
+    <a href="https://studiobibita.loc.cc/#contact">CONTACT</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="en">Website Design Samples</div>
+  <h1>
+    <span class="line"><span>業種ごとに、</span></span>
+    <span class="line"><span>世界観から設計する。</span></span>
+  </h1>
+  <p>Studio bibitaのホームページ制作サンプルです。美容クリニック・飲食店・パーソナルジム・温泉旅館、それぞれの業種に合わせたデザインとアニメーションで制作しています。各サンプルをタップしてご覧ください。</p>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section id="samples">
+  <div class="sec-head reveal">
+    <div class="en">Samples</div>
+    <h2>制作サンプル</h2>
+  </div>
+  <div class="grid">
+    <a class="card reveal" href="./clinic/">
+      <div class="img"><span class="num">01</span><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1400&auto=format&fit=crop" alt="美容クリニック サンプル" loading="lazy"></div>
+      <div class="body"><div><div class="genre">美容クリニック</div><h3>LUMIÈRE CLINIC</h3><p>ベージュ×ゴールドの上質な世界観。施術メニュー・料金・予約導線まで。</p></div><span class="arrow">→</span></div>
+    </a>
+    <a class="card reveal" href="./restaurant/">
+      <div class="img"><span class="num">02</span><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="飲食店 サンプル" loading="lazy"></div>
+      <div class="body"><div><div class="genre">飲食店（炭火焼肉）</div><h3>炭火 燈</h3><p>黒×炎の縦書きデザイン。コース・個室・予約導線をドラマチックに。</p></div><span class="arrow">→</span></div>
+    </a>
+    <a class="card reveal" href="./gym/">
+      <div class="img"><span class="num">03</span><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1400&auto=format&fit=crop" alt="パーソナルジム サンプル" loading="lazy"></div>
+      <div class="body"><div><div class="genre">パーソナルジム</div><h3>FORGE PERSONAL GYM</h3><p>黒×ライムの力強いタイポグラフィ。実績数字と無料体験CTAで集客。</p></div><span class="arrow">→</span></div>
+    </a>
+    <a class="card reveal" href="./ryokan/">
+      <div class="img"><span class="num">04</span><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1400&auto=format&fit=crop" alt="温泉旅館 サンプル" loading="lazy"></div>
+      <div class="body"><div><div class="genre">温泉旅館（観光・宿泊）</div><h3>湯宿 そら</h3><p>和モダンの生成り×藍。お部屋・温泉・お料理をゆったりと魅せる。</p></div><span class="arrow">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="note reveal">
+    <h2>ホームページ制作のご相談</h2>
+    <p>業種・世界観に合わせたデザインから、スマートフォン対応、アニメーション、公開・運用まで一貫して対応いたします。映像制作・SNS運用と合わせたご提案も可能です。</p>
+    <a class="btn" href="https://studiobibita.loc.cc/#contact">お問い合わせ</a>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="https://studiobibita.loc.cc/">Studio <b>bibita</b></a>
+  <div>関西の映像制作チーム Studio bibita</div>
+</footer>
+
+<script>
+(function(){
+  var logo=document.getElementById('loaderLogo');
+  logo.innerHTML=logo.textContent.split('').map(function(c,i){
+    return '<span style="animation-delay:'+(i*0.05)+'s">'+(c===' '?'&nbsp;':c)+'</span>';
+  }).join('');
+  var mq=document.getElementById('mq');
+  var phrase='CLINIC <b>✦</b> RESTAURANT <b>✦</b> GYM <b>✦</b> RYOKAN <b>✦</b> WEB DESIGN <b>✦</b> STUDIO BIBITA <b>✦</b> ';
+  mq.innerHTML=phrase.repeat(4);
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      document.getElementById('loader').classList.add('done');
+      document.body.classList.add('loaded');
+    },1250);
+  });
+  setTimeout(function(){document.getElementById('loader').classList.add('done');document.body.classList.add('loaded');},3200);
+  var header=document.getElementById('header');
+  addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>40);},{passive:true});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e,i){if(e.isIntersecting){e.target.style.transitionDelay=(i%2)*0.12+'s';e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
