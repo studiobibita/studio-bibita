@@ -45,22 +45,20 @@ ul{list-style:none}
 .rv-line{transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
 .rv-line.in{transform:scaleX(1)}
 
-/* ---------- loader ---------- */
-#loader{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#loader .curtain{position:absolute;top:0;height:100%;width:50.5%;background:#211c16;transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
-#loader .curtain.l{left:0}#loader .curtain.r{right:0}
-#loader.done .curtain.l{transform:translateX(-101%)}
-#loader.done .curtain.r{transform:translateX(101%)}
-#loader .l-inner{position:relative;z-index:2;text-align:center;color:#f3ece1;transition:opacity .5s ease,transform .5s ease}
-#loader.done .l-inner{opacity:0;transform:translateY(-18px)}
-#loader .l-logo{font-family:var(--latin);font-size:clamp(30px,6vw,54px);letter-spacing:.42em;text-indent:.42em;font-weight:500;overflow:hidden}
-#loader .l-logo span{display:inline-block;opacity:0;transform:translateY(110%) rotate(4deg);animation:lUp .9s var(--ease) forwards;animation-delay:calc(var(--i)*.07s)}
-@keyframes lUp{to{opacity:1;transform:none}}
-#loader .l-sub{font-family:var(--serif);letter-spacing:.55em;text-indent:.55em;font-size:12px;color:var(--gold-3);margin-top:10px;opacity:0;animation:lFade 1s ease .85s forwards}
-#loader .l-bar{width:180px;height:1px;background:rgba(243,236,225,.22);margin:28px auto 0;overflow:hidden}
-#loader .l-bar i{display:block;height:100%;width:100%;background:var(--gold-2);transform-origin:left;transform:scaleX(0);animation:lBar 1.5s var(--ease) .15s forwards}
-@keyframes lBar{to{transform:scaleX(1)}}
-@keyframes lFade{to{opacity:1}}
+/* ---------- loader: light particles gather into a halo ---------- */
+#loader{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 90% 75% at 50% 50%,#fffdf9 0%,#f7f0e4 52%,#ece1d0 100%);transition:opacity .75s ease .1s,visibility 0s linear .9s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .l-particles{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#loader .l-halo{position:absolute;left:50%;top:50%;z-index:1;width:min(82vw,640px);height:min(46vh,340px);min-height:190px;border-radius:50%;border:1px solid rgba(201,168,106,.42);box-shadow:0 0 46px 10px rgba(220,196,154,.4),inset 0 0 52px 14px rgba(220,196,154,.34);opacity:0;transform:translate(-50%,-50%) scale(.7);animation:lHalo 1.05s var(--ease) .75s forwards}
+@keyframes lHalo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#loader .l-bloom{position:absolute;left:50%;top:50%;z-index:3;width:46vmin;height:46vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,253,249,1) 0%,rgba(248,236,210,.92) 34%,rgba(220,196,154,.45) 58%,rgba(220,196,154,0) 74%);opacity:0;transform:translate(-50%,-50%) scale(.22);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+#loader.done .l-bloom{opacity:.96;transform:translate(-50%,-50%) scale(4.6)}
+#loader .l-inner{position:relative;z-index:2;text-align:center;max-width:94vw;transition:opacity .6s ease,filter .6s ease,transform .6s ease}
+#loader.done .l-inner{opacity:0;filter:blur(10px);transform:scale(1.045)}
+#loader .l-logo{font-family:var(--latin);font-size:clamp(28px,7.6vw,54px);font-weight:500;white-space:nowrap;color:#43382c;opacity:0;filter:blur(18px);letter-spacing:.72em;text-indent:.72em;animation:lLogo 1.45s cubic-bezier(.22,1,.36,1) .3s forwards}
+@keyframes lLogo{to{opacity:1;filter:blur(0);letter-spacing:.36em;text-indent:.36em}}
+#loader .l-sub{font-family:var(--serif);letter-spacing:.52em;text-indent:.52em;font-size:12px;color:var(--gold);margin-top:14px;white-space:nowrap;opacity:0;filter:blur(8px);animation:lSub .85s ease .95s forwards}
+@keyframes lSub{to{opacity:1;filter:blur(0)}}
 
 /* ---------- header ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .5s ease,box-shadow .5s ease,padding .5s ease;padding:22px 0;color:#fff}
@@ -353,12 +351,13 @@ footer{background:#1d1812;color:rgba(243,236,225,.78);padding:76px 0 0}
 
 <!-- loader -->
 <div id="loader" aria-hidden="true">
-  <div class="curtain l"></div><div class="curtain r"></div>
+  <canvas class="l-particles" id="loaderParticles"></canvas>
+  <div class="l-halo"></div>
   <div class="l-inner">
-    <div class="l-logo" id="loaderLogo">LUMIÈRE</div>
+    <div class="l-logo">LUMIÈRE</div>
     <div class="l-sub">ルミエールクリニック</div>
-    <div class="l-bar"><i></i></div>
   </div>
+  <div class="l-bloom"></div>
 </div>
 
 <!-- header -->
@@ -685,12 +684,6 @@ footer{background:#1d1812;color:rgba(243,236,225,.78);padding:76px 0 0}
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* loader logo split */
-  var logo = document.getElementById("loaderLogo");
-  logo.innerHTML = logo.textContent.split("").map(function(c,i){
-    return '<span style="--i:'+i+'">'+c+"</span>";
-  }).join("");
-
   /* hero title char split (preserves <br> and .gold span) */
   var title = document.getElementById("heroTitle");
   var idx = 0;
@@ -710,23 +703,121 @@ footer{background:#1d1812;color:rgba(243,236,225,.78);padding:76px 0 0}
     });
   })(title);
 
-  /* loader sequence */
-  function finishLoad(){
-    document.getElementById("loader").classList.add("done");
-    document.body.classList.add("loaded");
-    setTimeout(function(){
-      var l = document.getElementById("loader");
-      if(l) l.remove();
-    }, 1400);
+  /* loader: gold light particles drift in from the edges and gather
+     into a halo, then a radial bloom dissolves the overlay (~2.75s) */
+  var loaderEl = document.getElementById("loader");
+  var loaderDone = false;
+  var bloomStart = 0;
+  var particleRaf = 0;
+  function removeLoader(){
+    if(particleRaf) cancelAnimationFrame(particleRaf);
+    particleRaf = 0;
+    if(loaderEl && loaderEl.parentNode) loaderEl.remove();
   }
-  if(reduced){ finishLoad(); }
-  else{
-    var loaded = false;
-    window.addEventListener("load", function(){
-      if(loaded) return; loaded = true;
-      setTimeout(finishLoad, 1250);
-    });
-    setTimeout(function(){ if(!loaded){ loaded = true; finishLoad(); } }, 3200);
+  function finishLoad(){
+    if(loaderDone) return;
+    loaderDone = true;
+    bloomStart = performance.now();
+    if(loaderEl) loaderEl.classList.add("done");
+    document.body.classList.add("loaded");
+    setTimeout(removeLoader, 850);
+  }
+  function startParticles(){
+    var canvas = document.getElementById("loaderParticles");
+    if(!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    if(!ctx) return;
+    /* pre-rendered soft-glow sprite: cheap glow without shadowBlur */
+    var sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 64;
+    var sctx = sprite.getContext("2d");
+    var grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, "rgba(255,252,240,1)");
+    grad.addColorStop(0.18, "rgba(238,214,165,.95)");
+    grad.addColorStop(0.45, "rgba(201,168,106,.42)");
+    grad.addColorStop(1, "rgba(201,168,106,0)");
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, 64, 64);
+
+    var W = 0, H = 0, cx = 0, cy = 0, rx = 0, ry = 0;
+    function resize(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H / 2;
+      rx = Math.min(W * 0.41, 320);
+      ry = Math.max(95, Math.min(H * 0.23, 170));
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    var count = W < 560 ? 120 : 190;
+    var parts = [];
+    for(var i = 0; i < count; i++){
+      var side = Math.floor(Math.random() * 4);
+      var sx, sy;
+      if(side === 0){ sx = Math.random() * W; sy = -24 - Math.random() * 60; }
+      else if(side === 1){ sx = Math.random() * W; sy = H + 24 + Math.random() * 60; }
+      else if(side === 2){ sx = -24 - Math.random() * 60; sy = Math.random() * H; }
+      else { sx = W + 24 + Math.random() * 60; sy = Math.random() * H; }
+      var onRing = Math.random() < 0.78;
+      parts.push({
+        sx: sx, sy: sy,
+        angle: Math.random() * Math.PI * 2,
+        factor: onRing ? 0.92 + Math.random() * 0.16 : 0.45 + Math.random() * 0.45,
+        size: 5 + Math.random() * 11,
+        delay: Math.random() * 300,
+        dur: 1050 + Math.random() * 500,
+        spin: (Math.random() < 0.5 ? -1 : 1) * (0.18 + Math.random() * 0.3),
+        wobble: 6 + Math.random() * 16,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    var start = performance.now();
+    function frame(now){
+      var elapsed = now - start;
+      ctx.clearRect(0, 0, W, H);
+      var bloomP = bloomStart ? Math.min((now - bloomStart) / 750, 1) : 0;
+      var expand = 1 + bloomP * bloomP * 0.55;
+      for(var j = 0; j < parts.length; j++){
+        var p = parts[j];
+        var t = Math.min(Math.max((elapsed - p.delay) / p.dur, 0), 1);
+        var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        var ang = p.angle + (1 - e) * p.spin;
+        if(t >= 1) ang += (elapsed - p.delay - p.dur) * 0.00003 * (p.spin < 0 ? -1 : 1);
+        var tx = cx + Math.cos(ang) * rx * p.factor;
+        var ty = cy + Math.sin(ang) * ry * p.factor;
+        var x = p.sx + (tx - p.sx) * e + Math.sin(elapsed * 0.002 + p.phase) * p.wobble * (1 - e);
+        var y = p.sy + (ty - p.sy) * e + Math.cos(elapsed * 0.0017 + p.phase) * p.wobble * 0.6 * (1 - e);
+        if(bloomP > 0){
+          x = cx + (x - cx) * expand;
+          y = cy + (y - cy) * expand;
+        }
+        var alpha = (0.3 + 0.7 * e) * (0.72 + 0.28 * Math.sin(now * 0.004 + p.phase)) * (1 - bloomP);
+        if(alpha <= 0.01) continue;
+        ctx.globalAlpha = Math.min(alpha, 1);
+        ctx.drawImage(sprite, x - p.size / 2, y - p.size / 2, p.size, p.size);
+      }
+      ctx.globalAlpha = 1;
+      if(elapsed < 2900) particleRaf = requestAnimationFrame(frame);
+    }
+    particleRaf = requestAnimationFrame(frame);
+  }
+  if(reduced){
+    /* loader is display:none via CSS; reveal hero at once, no particles */
+    loaderDone = true;
+    document.body.classList.add("loaded");
+    removeLoader();
+  } else {
+    try { startParticles(); } catch(err) { /* bloom/fade still runs */ }
+    setTimeout(finishLoad, 1900);
+    /* fallback: never leave the overlay up */
+    setTimeout(function(){
+      if(!loaderDone) finishLoad();
+      setTimeout(removeLoader, 900);
+    }, 3100);
   }
 
   /* marquee duplicate for seamless loop */
